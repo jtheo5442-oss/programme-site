@@ -58,6 +58,7 @@ body.showchat aside#chat{display:flex}body.showchat #main{display:none}
 .msg{max-width:92%;padding:9px 12px;border-radius:8px;font-size:16px;line-height:1.45}
 .bot{background:var(--bg);align-self:flex-start}.me{background:var(--brand);color:var(--bi);align-self:flex-end}
 .msg ul{margin:6px 0 0;padding-left:18px}
+.msg pre{background:var(--surf);border:1px solid var(--line);border-radius:6px;padding:8px;overflow-x:auto;white-space:pre-wrap;margin:6px 0;font-size:14px}.msg code{font-size:.92em}
 .chips{display:flex;gap:6px;flex-wrap:wrap;padding:0 16px 8px}.chip{font-size:13px;padding:5px 10px}
 .in{display:flex;gap:8px;padding:10px 16px 14px;border-top:1px solid var(--line)}
 .in input{flex:1;min-width:0;font:inherit;font-size:16px;padding:8px 10px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink)}
@@ -69,13 +70,18 @@ body.showchat aside#chat{display:flex}body.showchat #main{display:none}
 .logincard{background:var(--surf);border:1px solid var(--line);border-left:6px solid var(--acc);border-radius:6px;padding:28px 26px;max-width:420px;width:100%}
 .logincard h1{font-size:28px;max-width:none;margin:0 0 8px}
 .logincard p{color:var(--mut);margin:0 0 20px}
-#gbtn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;font-size:16px;font-weight:600;padding:11px 14px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink);cursor:pointer}
-#gbtn svg{width:20px;height:20px}
+#gbtn{display:flex;justify-content:center;min-height:44px}
 #err{color:#b3261e;font-size:15px;margin:14px 0 0;min-height:1em}
 @media (prefers-color-scheme:dark){#err{color:#ff8a80}}
 .userbar{max-width:1180px;margin:0 auto;padding:12px 20px 0;display:flex;justify-content:flex-end;align-items:center;gap:10px;font-size:14px;color:var(--mut)}
 .userbar button{font-size:14px;border:1px solid var(--line);background:var(--surf);color:var(--ink);border-radius:999px;padding:5px 12px;cursor:pointer}
+.st{font:600 12px "Bricolage Grotesque",sans-serif;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:999px;padding:2px 9px;cursor:pointer;margin-top:4px}
+.st.s1{background:var(--acc);color:#14201f;border-color:var(--acc)}.st.s2{background:var(--brand);color:var(--bi);border-color:var(--brand)}
+.pbar{background:var(--surf);border:1px solid var(--line);border-radius:6px;padding:12px 14px;margin:0 0 6px}
+.bar{height:8px;background:var(--line);border-radius:99px;margin:8px 0;overflow:hidden}.bar i{display:block;height:100%;background:var(--brand)}
+.acts{margin-top:6px}#chat h2 .st{float:right;margin:0}
 </style>
+<meta name="theme-color" content="#0f4c4a"><meta name="apple-mobile-web-app-capable" content="yes">
 </head>
 <body>
 
@@ -83,10 +89,7 @@ body.showchat aside#chat{display:flex}body.showchat #main{display:none}
 <div class="logincard">
 <h1>Software Engineering & Applied Business Computing</h1>
 <p>Sign in with your Google account to view the programme and use the assistant.</p>
-<button id="gbtn" type="button">
-<svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9.1 3.6l6.8-6.8C35.8 2.4 30.3 0 24 0 14.6 0 6.5 5.4 2.6 13.2l7.9 6.1C12.4 13.6 17.7 9.5 24 9.5z"/><path fill="#4285F4" d="M46.5 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.7c-.6 3-2.3 5.5-4.8 7.2l7.5 5.8c4.4-4.1 7.1-10.1 7.1-17.5z"/><path fill="#FBBC05" d="M10.5 28.7A14.5 14.5 0 0 1 9.5 24c0-1.6.3-3.2.8-4.7l-7.9-6.1A24 24 0 0 0 0 24c0 3.9.9 7.5 2.6 10.8l7.9-6.1z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.5-5.8c-2.1 1.4-4.9 2.3-8.4 2.3-6.3 0-11.6-4.1-13.5-9.8l-7.9 6.1C6.5 42.6 14.6 48 24 48z"/></svg>
-Continue with Google
-</button>
+<div id="gbtn"></div>
 <p id="err" role="alert"></p>
 </div>
 </section>
@@ -102,6 +105,7 @@ Continue with Google
 <button role="tab" aria-selected="false" data-p="tt">Timetable</button>
 <button role="tab" aria-selected="false" data-p="pr">Engineering process</button>
 <button role="tab" aria-selected="false" data-p="cm">Campus & assessment</button>
+<button role="tab" aria-selected="false" data-p="sd">Study</button>
 <button role="tab" aria-selected="false" data-p="chat" id="tab-chat">Ask the assistant</button>
 </nav>
 <div class="wrap">
@@ -138,45 +142,68 @@ Continue with Google
 <dt>Student support</dt><dd>Academic advisers, counselling, accessibility services, financial aid advice and student clubs for coding, robotics, entrepreneurship and sport.</dd>
 </dl>
 </section>
+<section class="panel" id="sd"><h2>Study</h2>
+<div class="pbar"><b>Focus timer</b><div id="tm" style="font:700 44px 'Bricolage Grotesque',sans-serif">25:00</div>
+<div class="row"><button class="chip" id="t1">Start</button><button class="chip" id="t2">Reset</button><button class="chip" id="t3">Focus 25</button><button class="chip" id="t4">Break 5</button></div><small id="ts"></small></div>
+<h3>Flashcard decks</h3><p class="lead">In the tutor, focus a module and tap Flashcards, then tap Save as deck under the answer.</p><div id="decks"></div><div id="rev"></div></section>
 </main>
 <aside id="chat">
-<h2>Programme assistant</h2>
+<h2>Programme tutor <button id="newchat" class="st" type="button">New chat</button></h2>
 <div id="log" aria-live="polite"></div>
 <div class="chips" id="chips"></div>
-<div class="in"><input id="q" placeholder="Ask about modules, timetables, exams…" aria-label="Your question" autocomplete="off"><button id="send">Send</button></div>
+<div class="in"><input id="q" placeholder="Ask me anything about your studies…" aria-label="Your question" autocomplete="off"><button id="talk" type="button">Talk</button><button id="mic" type="button" aria-label="Speak">🎤</button><button id="send">Send</button></div>
 </aside>
 </div>
 </div>
 
-<!-- Google sign-in (Firebase Authentication) -->
+<!-- Google sign-in (Google Identity Services + Firebase Authentication) -->
+<script src="https://accounts.google.com/gsi/client" async defer></script>
 <script type="module">
 import {initializeApp} from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
-import {getAuth,GoogleAuthProvider,signInWithPopup,onAuthStateChanged,signOut} from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
+import {getAuth,GoogleAuthProvider,signInWithCredential,onAuthStateChanged,signOut} from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
 
-/* Paste your own values from Firebase console > Project settings > Your apps > Web app */
 const firebaseConfig={
   apiKey:"AIzaSyAZLR6AOWFHvWCJVkQLFk3hJt4ys1dULRs",
   authDomain:"artifactchatbot.firebaseapp.com",
   projectId:"artifactchatbot",
   appId:"1:864261489653:web:470f3f34ad1e2ba4fdd6bc"
 };
+const GOOGLE_CLIENT_ID="864261489653-pqgg30avn70nn3gdj5flfc2bit1ho5i5.apps.googleusercontent.com";
 
 const loginEl=document.getElementById("login"),appEl=document.getElementById("app"),errEl=document.getElementById("err");
-if(firebaseConfig.apiKey==="YOUR_API_KEY"){
-  errEl.textContent="Setup needed: add your Firebase settings at the top of the sign-in script in index.html.";
-}else{
-  const auth=getAuth(initializeApp(firebaseConfig));
-  document.getElementById("gbtn").onclick=async()=>{
-    errEl.textContent="";
-    try{await signInWithPopup(auth,new GoogleAuthProvider())}
-    catch(e){errEl.textContent="Sign-in did not complete. Please try again."}
-  };
-  document.getElementById("out").onclick=()=>signOut(auth);
-  onAuthStateChanged(auth,u=>{
-    loginEl.hidden=!!u;appEl.hidden=!u;
-    document.getElementById("who").textContent=u?(u.displayName||u.email||""):"";
+const auth=getAuth(initializeApp(firebaseConfig));
+window.getIdToken=()=>auth.currentUser?auth.currentUser.getIdToken():Promise.reject(new Error("Please sign in again."));
+
+document.getElementById("out").onclick=()=>{
+  try{google.accounts.id.disableAutoSelect()}catch(e){}
+  signOut(auth);
+};
+onAuthStateChanged(auth,u=>{
+  loginEl.hidden=!!u;appEl.hidden=!u;if(window.onUser)window.onUser(u);
+  document.getElementById("who").textContent=u?(u.displayName||u.email||""):"";
+});
+
+function setup(){
+  google.accounts.id.initialize({
+    client_id:GOOGLE_CLIENT_ID,
+    callback:async r=>{
+      errEl.textContent="";
+      try{await signInWithCredential(auth,GoogleAuthProvider.credential(r.credential))}
+      catch(e){errEl.textContent="Sign-in failed ("+(e.code||"unknown error")+"). Please try again."}
+    }
+  });
+  const dark=matchMedia("(prefers-color-scheme: dark)").matches;
+  google.accounts.id.renderButton(document.getElementById("gbtn"),{
+    theme:dark?"filled_black":"outline",size:"large",text:"continue_with",
+    shape:"rectangular",width:Math.max(200,Math.min(340,innerWidth-110))
   });
 }
+let tries=0;
+(function wait(){
+  if(window.google&&google.accounts&&google.accounts.id)setup();
+  else if(tries++<100)setTimeout(wait,100);
+  else errEl.textContent="Could not load Google sign-in. Check your connection and reload.";
+})();
 </script>
 
 <script>
@@ -192,9 +219,15 @@ const S=[
 const D=["Mon","Tue","Wed","Thu","Fri"],DF=["monday","tuesday","wednesday","thursday","friday"],SL=["09:00–11:00","14:00–16:00"];
 const $=s=>document.querySelector(s);
 function sessions(n){const o=[];S[n-1].forEach((m,i)=>{const two=/Capstone|Practicum/.test(m[1])?"Supervision":m[3]=="b"?"Workshop":"Lab";const v=two=="Lab"?"Software Lab "+(1+i%3):two=="Workshop"?"Business Studio":"Project Studio";o.push({d:i%5,s:0,m,k:"Lecture",v:"Hall "+"ABC"[i%3]});o.push({d:(i+2)%5,s:1,m,k:two,v});});return o}
-const li=m=>`<li class="t-${m[3]}"><span class="code">${m[0]}</span><span>${m[1]}</span><span class="cr">${m[2]} cr</span></li>`;
+const ALL=S.flatMap(a=>a),ST=["Not started","Learning","Confident"];
+let UID="x",prog={},focus=null,hist=[],busy=false;
+const get=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))||d}catch(e){return d}},put=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+const pk=()=>"prog:"+UID,ck=()=>"chat:"+UID;
+const li=m=>`<li class="t-${m[3]}"><span class="code">${m[0]}</span><span>${m[1]}<br><button class="st s${prog[m[0]]||0}" data-st="${m[0]}">${ST[prog[m[0]]||0]}</button> <button class="st" data-ask="${m[0]}">Ask tutor</button></span><span class="cr">${m[2]} cr</span></li>`;
+function progBar(){const pc=Math.round(100*ALL.reduce((a,m)=>a+[0,.5,1][prog[m[0]]||0],0)/ALL.length),nx=ALL.find(m=>prog[m[0]]==1)||ALL.find(m=>!prog[m[0]]);
+return`<div class="pbar"><b>${pc}% of the degree mastered</b><div class="bar"><i style="width:${pc}%"></i></div><small>Tap a status to move it on: Not started, Learning, Confident.${nx?` Study next: <button class="st" data-ask="${nx[0]}">${nx[0]} ${nx[1]}</button>`:""}</small></div>`}
 const semHtml=n=>`<div class="sem"><h4>Semester ${n}<span>Year ${Math.ceil(n/2)}, ${S[n-1].reduce((a,m)=>a+m[2],0)} credits</span></h4><ul class="m">${S[n-1].map(li).join("")}</ul></div>`;
-$("#curBody").innerHTML=[1,2,3,4].map(y=>`<h3>Year ${y}</h3><div class="sems">${semHtml(2*y-1)}${semHtml(2*y)}</div>`).join("");
+function renderCur(){$("#curBody").innerHTML=progBar()+[1,2,3,4].map(y=>`<h3>Year ${y}</h3><div class="sems">${semHtml(2*y-1)}${semHtml(2*y)}</div>`).join("");}renderCur();
 let cur=1;
 function drawTT(){document.querySelectorAll(".sembtn").forEach(b=>b.setAttribute("aria-pressed",+b.dataset.n==cur));const ss=sessions(cur);
 $("#ttTable").innerHTML="<tr><th>Time</th>"+D.map(d=>"<th>"+d+"</th>").join("")+"</tr>"+SL.map((t,si)=>`<tr><td class="slot">${t}</td>`+D.map((_,di)=>{const x=ss.find(z=>z.d==di&&z.s==si);return x?`<td><div class="blk t-${x.m[3]}"><strong>${x.m[0]}</strong> ${x.m[1]}<small>${x.k}, ${x.v}</small></div></td>`:"<td></td>"}).join("")+"</tr>").join("")}
@@ -245,13 +278,70 @@ S.forEach((a,i)=>a.forEach(m=>{if(tk.some(w=>m[1].toLowerCase().includes(w)))hit
 if(hits.length)return"Matching modules:"+ul(hits.slice(0,6));
 return"I can’t find that in the programme. Try a semester (“modules in semester 5”), a timetable (“Monday semester 2”), a topic (“security”), or ask about exams, the capstone or campus facilities."}
 const log=$("#log");
-function add(c,h,raw){const d=document.createElement("div");d.className="msg "+c;if(raw)d.innerHTML=h;else d.textContent=h;log.appendChild(d);log.scrollTop=log.scrollHeight}
-function ask(v){v=v.trim();if(!v)return;add("me",v);add("bot",reply(v),1)}
+function add(c,h,raw){const d=document.createElement("div");d.className="msg "+c;if(raw)d.innerHTML=h;else d.textContent=h;log.appendChild(d);log.scrollTop=log.scrollHeight;return d}
+const WORKER_URL="PASTE_WORKER_URL_HERE";
+const WELCOME="Welcome. I am your programme tutor. Ask me to explain a concept, debug code, quiz you, plan your study time, or tell you about modules, timetables and exams. Tap Ask tutor on any module to focus on it.";
+function fmt(t){return t.split("```").map((p,i)=>{const e=p.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+if(i%2)return"<pre><code>"+e.replace(/^[\w+-]*\n/,"")+"</code></pre>";
+return e.replace(/`([^`\n]+)`/g,"<code>$1</code>").replace(/\*\*([^*\n]+)\*\*/g,"<strong>$1</strong>").replace(/\n/g,"<br>")}).join("")}
+function bot(t){const d=add("bot",fmt(t),1);d.dataset.raw=t;d.insertAdjacentHTML("beforeend",'<div class="acts"><button class="st" data-a="copy">Copy</button> <button class="st" data-a="say">Read aloud</button>'+(parseCards(t).length>1?' <button class="st" data-a="deck">Save as deck</button>':"")+'</div>');return d}
+const strip=c=>c.replace(/^(\[[^\]]*\]\s*)+/,"");
+function loadChat(){log.innerHTML="";hist=get(ck(),[]);hist.forEach(m=>m.role=="user"?add("me",strip(m.content)):bot(m.content));if(!hist.length)add("bot",WELCOME);drawChips()}
+function setFocus(code){focus=ALL.find(m=>m[0]==code)||null;if(innerWidth<1000)show("chat");if(focus)add("bot","Focused on "+focus[0]+" "+focus[1]+". Pick how you want to study it.");drawChips()}
+function drawChips(){const c=$("#chips");c.innerHTML="";const L=focus?[["Explain it","Explain the key ideas of this module simply, with examples."],["Quiz me","Quiz me on this module, one question at a time."],["Exam practice","Give me exam-style questions on this module."],["Summary","Give me a one-page revision summary of this module."],["Flashcards","Make 8 flashcards on this module as lines starting Q: and A:."],["Clear focus",null]]:[["Quiz me on databases","Quiz me on databases, one question at a time."],["Explain recursion simply","Explain recursion simply."],["Make me a study plan","Make me a study plan. Ask what I am studying and my exam date."],["Timetable semester 1","Timetable semester 1"],["Exams and grading","Exams and grading"]];
+L.forEach(([l,q])=>{const b=document.createElement("button");b.className="chip";b.textContent=l;b.onclick=()=>q===null?(focus=null,drawChips()):ask(q);c.appendChild(b)})}
+let voice=false,rec=null,got=false;
+const speak=t=>{const u=new SpeechSynthesisUtterance(t.replace(/[`*#_]/g,""));u.rate=1.02;speechSynthesis.speak(u);return u};
+function sayNew(t,from){const c=t.slice(from),k=Math.max(c.lastIndexOf(". "),c.lastIndexOf("? "),c.lastIndexOf("! "),c.lastIndexOf("\n"));if(k<0)return from;speak(c.slice(0,k+1));return from+k+1}
+function listen(){if(!SR||!voice||busy)return;got=false;rec=new SR();rec.lang=navigator.language||"en-US";rec.onresult=e=>{got=true;ask(e.results[0][0].transcript)};rec.onend=()=>{if(voice&&!got&&!busy&&!speechSynthesis.speaking)setTimeout(listen,300)};try{rec.start()}catch(e){}}
+function afterVoice(full,sp){const rest=full.slice(sp).trim();if(rest)speak(rest);const w=()=>speechSynthesis.speaking?setTimeout(w,200):listen();w()}
+async function ask(v){v=v.trim();if(!v||busy)return;add("me",v);
+if(WORKER_URL.indexOf("PASTE")==0){add("bot",reply(v),1);return}
+if(!navigator.onLine){add("bot","You are offline. The tutor needs internet, but your modules, progress, timer and flashcards still work.");return}
+busy=true;const vp=voice?"[Voice chat: reply like a friendly tutor speaking aloud, 2 to 4 short sentences, no lists, no code, no markdown, then ask one follow-up question.] ":"",sent=vp+(focus?"[Student is focusing on module "+focus[0]+" "+focus[1]+"] ":"")+v,d=add("bot","Thinking…");hist.push({role:"user",content:sent});
+try{const tok=await window.getIdToken();
+const r=await fetch(WORKER_URL,{method:"POST",headers:{"Content-Type":"application/json","Authorization":"Bearer "+tok},body:JSON.stringify({messages:hist.slice(-20),stream:true})});
+if(!r.ok){const j=await r.json().catch(()=>({}));throw new Error(j.error||"Request failed")}
+let full="",buf="",sp=0;const rd=r.body.getReader(),dc=new TextDecoder();
+for(;;){const{done,value}=await rd.read();if(done)break;buf+=dc.decode(value,{stream:true});const ls=buf.split("\n");buf=ls.pop();
+for(const l of ls){if(l.indexOf("data:")!=0)continue;try{const ev=JSON.parse(l.slice(5));if(ev.type=="content_block_delta"&&ev.delta&&ev.delta.text){full+=ev.delta.text;d.innerHTML=fmt(full)+"▌";log.scrollTop=log.scrollHeight;if(voice)sp=sayNew(full,sp)}}catch(x){}}}
+if(!full)throw new Error("No answer received");
+hist.push({role:"assistant",content:full});hist=hist.slice(-40);put(ck(),hist);d.remove();bot(full);if(voice)afterVoice(full,sp)}
+catch(e){hist.pop();d.textContent="Sorry, the tutor could not answer just now. "+(e.message||"")}
+busy=false;log.scrollTop=log.scrollHeight}
 $("#send").onclick=()=>{ask($("#q").value);$("#q").value=""};
 $("#q").onkeydown=e=>{if(e.key=="Enter"){e.preventDefault();$("#send").click()}};
-["Modules in semester 3","Timetable semester 1","Monday semester 4","Engineering process","Capstone","Exams and grading","Campus facilities"].forEach(c=>{const b=document.createElement("button");b.className="chip";b.textContent=c;b.onclick=()=>ask(c);$("#chips").appendChild(b)});
-add("bot","Welcome. Ask me about any module, semester, timetable, exam rule or campus service in this programme.");
+$("#newchat").onclick=()=>{hist=[];put(ck(),[]);focus=null;loadChat()};
+$("#log").onclick=e=>{const b=e.target.closest("[data-a]");if(!b)return;const t=b.closest(".msg").dataset.raw||"";
+if(b.dataset.a=="deck"){saveDeck(parseCards(t));b.textContent="Saved";return}
+if(b.dataset.a=="copy"){navigator.clipboard&&navigator.clipboard.writeText(t);b.textContent="Copied"}
+else if(window.speechSynthesis){speechSynthesis.cancel();speechSynthesis.speak(new SpeechSynthesisUtterance(t.replace(/[`*#]/g,"")))}};
+$("#curBody").onclick=e=>{const b=e.target.closest("button");if(!b)return;
+if(b.dataset.st){prog[b.dataset.st]=((prog[b.dataset.st]||0)+1)%3;put(pk(),prog);renderCur()}else if(b.dataset.ask)setFocus(b.dataset.ask)};
+const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+if(!SR)$("#mic").hidden=true;else $("#mic").onclick=()=>{const r=new SR();r.lang=navigator.language||"en-US";r.onresult=e=>{$("#q").value=e.results[0][0].transcript;$("#send").click()};r.start()};
+const esc=t=>t.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+let decks=[],rv=null,tmode=25,left=1500,end=0,tid=null;
+const today=()=>new Date().toISOString().slice(0,10),fm=x=>String(Math.floor(x/60)).padStart(2,"0")+":"+String(x%60).padStart(2,"0");
+function parseCards(t){const r=[];t.replace(/(?:^|\n)\s*(?:\*\*)?Q\d*[:.)](?:\*\*)?\s*([^\n]+)\n+\s*(?:\*\*)?A\d*[:.)](?:\*\*)?\s*([^\n]+)/g,(_,q,a)=>r.push({q:q.trim(),a:a.trim(),n:0}));return r}
+function saveDeck(c){if(!c.length)return;decks.push({name:focus?focus[0]+" "+focus[1]:"My deck "+(decks.length+1),cards:c});put("deck:"+UID,decks);renderDecks()}
+function renderDecks(){$("#decks").innerHTML=decks.length?decks.map((d,i)=>`<div class="pbar"><b>${esc(d.name)}</b><br><small>${d.cards.length} cards, ${d.cards.filter(c=>c.n>=3).length} mastered</small><br><button class="st" data-r="${i}">Review</button> <button class="st" data-x="${i}">Delete</button></div>`).join(""):"<p class='lead'>No decks yet.</p>"}
+function drawRev(){const el=$("#rev");if(!rv){el.innerHTML="";return}const d=decks[rv.i];if(!rv.q.length){el.innerHTML='<div class="detail"><b>Deck complete. Well done.</b></div>';rv=null;return}const c=d.cards[rv.q[0]];
+el.innerHTML=`<div class="detail"><small>${rv.q.length} left in ${esc(d.name)}</small><p><b>${esc(c.q)}</b></p>${rv.f?`<p>${esc(c.a)}</p><button class="chip" data-g="1">Got it</button> <button class="chip" data-g="0">Again</button>`:`<button class="chip" data-g="f">Show answer</button>`}</div>`}
+$("#decks").onclick=e=>{const b=e.target.closest("button");if(!b)return;if(b.dataset.r!=null){const d=decks[+b.dataset.r];rv={i:+b.dataset.r,f:false,q:d.cards.map((c,k)=>k).filter(k=>d.cards[k].n<3).sort(()=>Math.random()-.5)};drawRev()}else if(b.dataset.x!=null){decks.splice(+b.dataset.x,1);put("deck:"+UID,decks);rv=null;renderDecks();drawRev()}};
+$("#rev").onclick=e=>{const b=e.target.closest("button");if(!b||!rv)return;const g=b.dataset.g,d=decks[rv.i];
+if(g=="f")rv.f=true;else{const k=rv.q.shift();if(g=="1")d.cards[k].n++;else rv.q.push(k);rv.f=false;put("deck:"+UID,decks);renderDecks()}drawRev()};
+function streak(st){let n=0,x=new Date();while(st[x.toISOString().slice(0,10)]){n++;x.setDate(x.getDate()-1)}return n}
+function tdraw(){$("#tm").textContent=fm(Math.max(0,left));const st=get("stat:"+UID,{});$("#ts").textContent="Today: "+(st[today()]||0)+" min focused. Streak: "+streak(st)+" days."}
+function tick(){left=Math.round((end-Date.now())/1000);if(left<=0){clearInterval(tid);tid=null;left=0;if(tmode==25){const st=get("stat:"+UID,{});st[today()]=(st[today()]||0)+25;put("stat:"+UID,st)}try{navigator.vibrate&&navigator.vibrate(400)}catch(x){}$("#t1").textContent="Start"}tdraw()}
+$("#t1").onclick=()=>{if(tid){clearInterval(tid);tid=null;$("#t1").textContent="Start"}else{if(left<=0)left=tmode*60;end=Date.now()+left*1000;tid=setInterval(tick,1000);$("#t1").textContent="Pause"}};
+$("#t2").onclick=()=>{clearInterval(tid);tid=null;left=tmode*60;$("#t1").textContent="Start";tdraw()};
+$("#t3").onclick=()=>{tmode=25;$("#t2").click()};$("#t4").onclick=()=>{tmode=5;$("#t2").click()};
+$("#talk").onclick=()=>{voice=!voice;$("#talk").textContent=voice?"Stop":"Talk";if(voice){if(!SR){voice=false;$("#talk").textContent="Talk";add("bot","Voice input is not supported in this browser. Try Safari or Chrome.");return}listen()}else{try{rec&&rec.abort()}catch(x){}speechSynthesis.cancel()}};
+window.onUser=u=>{UID=u?u.uid:"x";prog=get(pk(),{});decks=get("deck:"+UID,[]);renderCur();loadChat();renderDecks();tdraw()};
+loadChat();renderDecks();tdraw();
 if(innerWidth<1000)show("chat");
+if("serviceWorker"in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));
 </script>
 </body>
 </html>
