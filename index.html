@@ -279,7 +279,7 @@ if(hits.length)return"Matching modules:"+ul(hits.slice(0,6));
 return"I can’t find that in the programme. Try a semester (“modules in semester 5”), a timetable (“Monday semester 2”), a topic (“security”), or ask about exams, the capstone or campus facilities."}
 const log=$("#log");
 function add(c,h,raw){const d=document.createElement("div");d.className="msg "+c;if(raw)d.innerHTML=h;else d.textContent=h;log.appendChild(d);log.scrollTop=log.scrollHeight;return d}
-const WORKER_URL="PASTE_WORKER_URL_HERE";
+const WORKER_URL="https://round-boat-1623.jtheo5442.workers.dev";
 const WELCOME="Welcome. I am your programme tutor. Ask me to explain a concept, debug code, quiz you, plan your study time, or tell you about modules, timetables and exams. Tap Ask tutor on any module to focus on it.";
 function fmt(t){return t.split("```").map((p,i)=>{const e=p.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
 if(i%2)return"<pre><code>"+e.replace(/^[\w+-]*\n/,"")+"</code></pre>";
