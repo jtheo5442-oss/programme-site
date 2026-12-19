@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>BSc Software Engineering & Applied Business Computing</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#f2f4f1;--surf:#fff;--ink:#14201f;--mut:#566664;--line:#d3dbd8;--brand:#0f4c4a;--bi:#fff;--acc:#e0a100;--c:#0f4c4a;--b:#b4561b;--e:#5a4e9c;color-scheme:light;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e1514;--surf:#162120;--ink:#e6efed;--mut:#9db0ad;--line:#2a3a38;--brand:#5fc2bb;--bi:#0e1514;--acc:#f0b429;--c:#5fc2bb;--b:#e8935a;--e:#a99be6;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0e1514;--surf:#162120;--ink:#e6efed;--mut:#9db0ad;--line:#2a3a38;--brand:#5fc2bb;--bi:#0e1514;--acc:#f0b429;--c:#5fc2bb;--b:#e8935a;--e:#a99be6;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Newsreader,Georgia,serif}
+h1,h2,h3,button,.sans{font-family:"Bricolage Grotesque",system-ui,sans-serif}
+header{padding:40px 20px 8px;max-width:1180px;margin:0 auto}
+h1{font-size:clamp(28px,5vw,48px);line-height:1.08;margin:0 0 10px;max-width:20ch;letter-spacing:-.02em}
+header p{margin:0;color:var(--mut);max-width:60ch}
+nav{max-width:1180px;margin:18px auto 0;padding:0 20px;display:flex;gap:6px;flex-wrap:wrap}
+nav button,.chip,.sembtn{font-size:15px;border:1px solid var(--line);background:var(--surf);color:var(--ink);border-radius:999px;padding:7px 14px;cursor:pointer}
+nav button[aria-selected=true],.sembtn[aria-pressed=true],.stage[aria-pressed=true]{background:var(--brand);color:var(--bi);border-color:var(--brand)}
+button:focus-visible,input:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.wrap{max-width:1180px;margin:20px auto 40px;padding:0 20px;display:grid;gap:20px;grid-template-columns:1fr}
+@media(min-width:1000px){.wrap{grid-template-columns:minmax(0,1fr) 360px}#tab-chat{display:none}}
+.panel{display:none}.panel.on{display:block}
+h2{font-size:24px;margin:0 0 6px}h3{font-size:18px;margin:22px 0 8px}
+.lead{color:var(--mut);margin:0 0 14px;max-width:62ch}
+.legend{display:flex;gap:16px;flex-wrap:wrap;font-size:14px;color:var(--mut);margin-bottom:6px}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px}
+.sems{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
+.sem{background:var(--surf);border:1px solid var(--line);border-radius:6px;padding:14px 16px}
+.sem h4{margin:0 0 8px;font:700 16px "Bricolage Grotesque",sans-serif;display:flex;justify-content:space-between}
+.sem h4 span{color:var(--mut);font-weight:500}
+ul.m{list-style:none;margin:0;padding:0}
+ul.m li{display:grid;grid-template-columns:62px 1fr auto;gap:8px;padding:6px 0 6px 10px;border-left:4px solid var(--c);border-top:1px solid var(--line);font-size:16px}
+ul.m li:first-child{border-top:0}
+ul.m .t-b{border-left-color:var(--b)}ul.m .t-e{border-left-color:var(--e)}
+.code{font:600 13px/1.9 "Bricolage Grotesque",sans-serif;color:var(--mut)}.cr{color:var(--mut);font-size:14px}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;min-width:640px;background:var(--surf)}
+th,td{border:1px solid var(--line);padding:8px;vertical-align:top;font-size:15px;text-align:left}
+th{font-family:"Bricolage Grotesque",sans-serif;font-weight:700;background:var(--bg)}
+td.slot{white-space:nowrap;color:var(--mut);width:110px}
+.blk{border-left:4px solid var(--c);padding-left:8px}.blk.t-b{border-color:var(--b)}.blk.t-e{border-color:var(--e)}
+.blk small{display:block;color:var(--mut)}
+.row{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0}
+.stages{display:flex;gap:6px;flex-wrap:wrap;margin:12px 0}
+.stage{border:1px solid var(--line);background:var(--surf);color:var(--ink);border-radius:6px;padding:8px 12px;cursor:pointer;font-size:15px}
+.detail{background:var(--surf);border:1px solid var(--line);border-left:6px solid var(--acc);border-radius:6px;padding:16px 18px}
+.detail dt{font:700 14px "Bricolage Grotesque",sans-serif;margin-top:10px;color:var(--mut)}.detail dd{margin:2px 0 0}
+dl.k dt{font:700 15px "Bricolage Grotesque",sans-serif;margin-top:14px}dl.k dd{margin:2px 0 0;color:var(--mut)}
+aside#chat{background:var(--surf);border:1px solid var(--line);border-radius:6px;display:none;flex-direction:column;height:min(640px,78vh);position:sticky;top:12px;align-self:start}
+@media(min-width:1000px){aside#chat{display:flex}}
+body.showchat aside#chat{display:flex}body.showchat #main{display:none}
+#chat h2{font-size:18px;padding:14px 16px 0;margin:0}
+#log{flex:1;overflow-y:auto;padding:10px 16px;display:flex;flex-direction:column;gap:10px}
+.msg{max-width:92%;padding:9px 12px;border-radius:8px;font-size:16px;line-height:1.45}
+.bot{background:var(--bg);align-self:flex-start}.me{background:var(--brand);color:var(--bi);align-self:flex-end}
+.msg ul{margin:6px 0 0;padding-left:18px}
+.chips{display:flex;gap:6px;flex-wrap:wrap;padding:0 16px 8px}.chip{font-size:13px;padding:5px 10px}
+.in{display:flex;gap:8px;padding:10px 16px 14px;border-top:1px solid var(--line)}
+.in input{flex:1;min-width:0;font:inherit;font-size:16px;padding:8px 10px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink)}
+.in button{background:var(--brand);color:var(--bi);border:0;border-radius:6px;padding:8px 16px;font-size:15px;cursor:pointer}
+@media (prefers-reduced-motion:no-preference){.panel.on{animation:f .15s ease-out}@keyframes f{from{opacity:.4}to{opacity:1}}}
+
+/* Sign-in */
+#login{min-height:100vh;display:grid;place-items:center;padding:24px}
+.logincard{background:var(--surf);border:1px solid var(--line);border-left:6px solid var(--acc);border-radius:6px;padding:28px 26px;max-width:420px;width:100%}
+.logincard h1{font-size:28px;max-width:none;margin:0 0 8px}
+.logincard p{color:var(--mut);margin:0 0 20px}
+#gbtn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;font-size:16px;font-weight:600;padding:11px 14px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink);cursor:pointer}
+#gbtn svg{width:20px;height:20px}
+#err{color:#b3261e;font-size:15px;margin:14px 0 0;min-height:1em}
+@media (prefers-color-scheme:dark){#err{color:#ff8a80}}
+.userbar{max-width:1180px;margin:0 auto;padding:12px 20px 0;display:flex;justify-content:flex-end;align-items:center;gap:10px;font-size:14px;color:var(--mut)}
+.userbar button{font-size:14px;border:1px solid var(--line);background:var(--surf);color:var(--ink);border-radius:999px;padding:5px 12px;cursor:pointer}
+</style>
+</head>
+<body>
+
+<section id="login">
+<div class="logincard">
+<h1>Software Engineering & Applied Business Computing</h1>
+<p>Sign in with your Google account to view the programme and use the assistant.</p>
+<button id="gbtn" type="button">
+<svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9.1 3.6l6.8-6.8C35.8 2.4 30.3 0 24 0 14.6 0 6.5 5.4 2.6 13.2l7.9 6.1C12.4 13.6 17.7 9.5 24 9.5z"/><path fill="#4285F4" d="M46.5 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.7c-.6 3-2.3 5.5-4.8 7.2l7.5 5.8c4.4-4.1 7.1-10.1 7.1-17.5z"/><path fill="#FBBC05" d="M10.5 28.7A14.5 14.5 0 0 1 9.5 24c0-1.6.3-3.2.8-4.7l-7.9-6.1A24 24 0 0 0 0 24c0 3.9.9 7.5 2.6 10.8l7.9-6.1z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.5-5.8c-2.1 1.4-4.9 2.3-8.4 2.3-6.3 0-11.6-4.1-13.5-9.8l-7.9 6.1C6.5 42.6 14.6 48 24 48z"/></svg>
+Continue with Google
+</button>
+<p id="err" role="alert"></p>
+</div>
+</section>
+
+<div id="app" hidden>
+<div class="userbar"><span id="who"></span><button id="out" type="button">Sign out</button></div>
+<header>
+<h1>Software Engineering & Applied Business Computing</h1>
+<p>A four-year BSc (Hons) that teaches you to build software and to make it pay for the organisation that needs it. Eight semesters, 480 credits, one capstone, one industry practicum.</p>
+</header>
+<nav role="tablist" id="tabs">
+<button role="tab" aria-selected="true" data-p="cur">Curriculum</button>
+<button role="tab" aria-selected="false" data-p="tt">Timetable</button>
+<button role="tab" aria-selected="false" data-p="pr">Engineering process</button>
+<button role="tab" aria-selected="false" data-p="cm">Campus & assessment</button>
+<button role="tab" aria-selected="false" data-p="chat" id="tab-chat">Ask the assistant</button>
+</nav>
+<div class="wrap">
+<main id="main">
+<section class="panel on" id="cur">
+<h2>Eight semesters, module by module</h2>
+<p class="lead">Each semester carries 60 credits. Technical foundations come first, business depth builds in years two and three, and year four joins both in the capstone.</p>
+<div class="legend"><span><i style="background:var(--c)"></i>Core computing</span><span><i style="background:var(--b)"></i>Business and applied</span><span><i style="background:var(--e)"></i>Elective</span></div>
+<div id="curBody"></div>
+</section>
+<section class="panel" id="tt">
+<h2>Weekly timetable</h2>
+<p class="lead">Every semester is clash-free: one lecture and one lab, workshop or supervision session per module each week.</p>
+<div class="row" id="semBtns"></div>
+<div class="scroll"><table id="ttTable"></table></div>
+<p class="lead" style="margin-top:10px">Lunch and independent study run from 11:00 to 14:00. Evenings are kept free for clubs, tutoring and part-time work.</p>
+</section>
+<section class="panel" id="pr">
+<h2>How we engineer software</h2>
+<p class="lead">Students work through the same eight-stage loop from year one. Choose a stage to see what happens, what you produce and where it is taught.</p>
+<div class="stages" id="stages"></div>
+<div class="detail" id="stageDetail"></div>
+</section>
+<section class="panel" id="cm">
+<h2>Campus, calendar and assessment</h2>
+<dl class="k">
+<dt>Academic calendar (illustrative)</dt><dd>Semester 1 runs August to December and Semester 2 January to May. Each has 15 teaching weeks, one revision week and three examination weeks, with a mid-semester break in between.</dd>
+<dt>Assessment</dt><dd>Most modules combine coursework (40 to 60 percent) with a final exam. Capstone work is assessed on the working product, the report and a viva. The practicum is assessed on an employer report and a reflective portfolio.</dd>
+<dt>Grading</dt><dd>A is 80 and above, B is 70 to 79, C is 60 to 69, D is 50 to 59. Below 50 is a fail, with one supplementary attempt per module.</dd>
+<dt>Entry requirements</dt><dd>A senior secondary certificate or equivalent with credit-level Mathematics and English, plus one science or computing subject. No prior programming is assumed.</dd>
+<dt>Labs and studios</dt><dd>Three 40-seat software labs, a business analysis studio, a cloud sandbox with student credits and a hardware bench for IoT projects.</dd>
+<dt>Library and learning</dt><dd>Reading rooms, 24-hour digital collections, a writing centre and weekly peer-led tutorials for first-year modules.</dd>
+<dt>Careers and enterprise</dt><dd>An innovation incubator, an employer panel for the practicum, CV and interview clinics, and a graduate showcase each May.</dd>
+<dt>Student support</dt><dd>Academic advisers, counselling, accessibility services, financial aid advice and student clubs for coding, robotics, entrepreneurship and sport.</dd>
+</dl>
+</section>
+</main>
+<aside id="chat">
+<h2>Programme assistant</h2>
+<div id="log" aria-live="polite"></div>
+<div class="chips" id="chips"></div>
+<div class="in"><input id="q" placeholder="Ask about modules, timetables, exams…" aria-label="Your question" autocomplete="off"><button id="send">Send</button></div>
+</aside>
+</div>
+</div>
+
+<!-- Google sign-in (Firebase Authentication) -->
+<script type="module">
+import {initializeApp} from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
+import {getAuth,GoogleAuthProvider,signInWithPopup,onAuthStateChanged,signOut} from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
+
+/* Paste your own values from Firebase console > Project settings > Your apps > Web app */
+const firebaseConfig={
+  apiKey:"AIzaSyAZLR6AOWFHvWCJVkQLFk3hJt4ys1dULRs",
+  authDomain:"artifactchatbot.firebaseapp.com",
+  projectId:"artifactchatbot",
+  appId:"1:864261489653:web:470f3f34ad1e2ba4fdd6bc"
+};
+
+const loginEl=document.getElementById("login"),appEl=document.getElementById("app"),errEl=document.getElementById("err");
+if(firebaseConfig.apiKey==="YOUR_API_KEY"){
+  errEl.textContent="Setup needed: add your Firebase settings at the top of the sign-in script in index.html.";
+}else{
+  const auth=getAuth(initializeApp(firebaseConfig));
+  document.getElementById("gbtn").onclick=async()=>{
+    errEl.textContent="";
+    try{await signInWithPopup(auth,new GoogleAuthProvider())}
+    catch(e){errEl.textContent="Sign-in did not complete. Please try again."}
+  };
+  document.getElementById("out").onclick=()=>signOut(auth);
+  onAuthStateChanged(auth,u=>{
+    loginEl.hidden=!!u;appEl.hidden=!u;
+    document.getElementById("who").textContent=u?(u.displayName||u.email||""):"";
+  });
+}
+</script>
+
+<script>
+const S=[
+[["CSE101","Programming Fundamentals",12,"c"],["MAT101","Discrete Mathematics",12,"c"],["CSE102","Computing Systems",12,"c"],["BUS101","Business and Organisations",12,"b"],["COM101","Academic and Professional Skills",12,"b"]],
+[["CSE111","Object-Oriented Programming",12,"c"],["CSE112","Data Structures and Algorithms",12,"c"],["CSE113","Databases I",12,"c"],["BUS111","Accounting for Computing",12,"b"],["CSE114","Web Fundamentals",12,"c"]],
+[["SWE201","Software Engineering Principles",12,"c"],["CSE211","Databases II and Data Modelling",12,"c"],["CSE212","Operating Systems and Networks",12,"c"],["BUS201","Business Analysis and Requirements",12,"b"],["MAT201","Statistics for Computing",12,"c"]],
+[["SWE211","Web and Mobile Development",12,"c"],["SWE212","Software Design and Architecture",12,"c"],["BUS211","Enterprise Information Systems",12,"b"],["CSE213","Human-Computer Interaction",12,"c"],["BUS212","Agile Project Management",12,"b"]],
+[["SWE301","Cloud and DevOps",12,"c"],["SWE302","Software Testing and Quality",12,"c"],["BUS301","Business Intelligence and Analytics",12,"b"],["CSE301","Information Security",12,"c"],["ELE301","Technical or Business Elective",12,"e"]],
+[["SWE311","Industry Practicum",24,"b"],["CSE311","Applied Machine Learning",12,"c"],["BUS311","Digital Entrepreneurship",12,"b"],["ELE311","Technical or Business Elective",12,"e"]],
+[["SWE401","Capstone Project I",24,"c"],["SWE402","Enterprise Architecture",12,"b"],["BUS401","Ethics, Law and Governance",12,"b"],["ELE401","Technical or Business Elective",12,"e"]],
+[["SWE411","Capstone Project II",36,"c"],["BUS411","Digital Transformation Strategy",12,"b"],["ELE411","Technical or Business Elective",12,"e"]]];
+const D=["Mon","Tue","Wed","Thu","Fri"],DF=["monday","tuesday","wednesday","thursday","friday"],SL=["09:00–11:00","14:00–16:00"];
+const $=s=>document.querySelector(s);
+function sessions(n){const o=[];S[n-1].forEach((m,i)=>{const two=/Capstone|Practicum/.test(m[1])?"Supervision":m[3]=="b"?"Workshop":"Lab";const v=two=="Lab"?"Software Lab "+(1+i%3):two=="Workshop"?"Business Studio":"Project Studio";o.push({d:i%5,s:0,m,k:"Lecture",v:"Hall "+"ABC"[i%3]});o.push({d:(i+2)%5,s:1,m,k:two,v});});return o}
+const li=m=>`<li class="t-${m[3]}"><span class="code">${m[0]}</span><span>${m[1]}</span><span class="cr">${m[2]} cr</span></li>`;
+const semHtml=n=>`<div class="sem"><h4>Semester ${n}<span>Year ${Math.ceil(n/2)}, ${S[n-1].reduce((a,m)=>a+m[2],0)} credits</span></h4><ul class="m">${S[n-1].map(li).join("")}</ul></div>`;
+$("#curBody").innerHTML=[1,2,3,4].map(y=>`<h3>Year ${y}</h3><div class="sems">${semHtml(2*y-1)}${semHtml(2*y)}</div>`).join("");
+let cur=1;
+function drawTT(){document.querySelectorAll(".sembtn").forEach(b=>b.setAttribute("aria-pressed",+b.dataset.n==cur));const ss=sessions(cur);
+$("#ttTable").innerHTML="<tr><th>Time</th>"+D.map(d=>"<th>"+d+"</th>").join("")+"</tr>"+SL.map((t,si)=>`<tr><td class="slot">${t}</td>`+D.map((_,di)=>{const x=ss.find(z=>z.d==di&&z.s==si);return x?`<td><div class="blk t-${x.m[3]}"><strong>${x.m[0]}</strong> ${x.m[1]}<small>${x.k}, ${x.v}</small></div></td>`:"<td></td>"}).join("")+"</tr>").join("")}
+$("#semBtns").innerHTML=S.map((_,i)=>`<button class="sembtn" data-n="${i+1}" aria-pressed="false">Sem ${i+1}</button>`).join("");
+$("#semBtns").onclick=e=>{const b=e.target.closest(".sembtn");if(b){cur=+b.dataset.n;drawTT()}};drawTT();
+const P=[
+["Discover","Meet the people who have the problem. Observe how work happens today and map who is affected.","Problem statement and stakeholder map","Business and Organisations, Business Analysis and Requirements"],
+["Define","Turn findings into user stories, acceptance criteria and measurable success targets. Agree what is in and out of scope.","Prioritised product backlog","Software Engineering Principles, Agile Project Management"],
+["Design","Choose an architecture, model the data and sketch the interface. Record each major decision and why it was made.","Architecture decision records, data models, wireframes","Databases II, Software Design and Architecture, Human-Computer Interaction"],
+["Build","Work in short sprints with version control, pair programming and code review. Ship small increments that run.","Working software in a shared repository","Programming Fundamentals, Object-Oriented Programming, Web and Mobile Development"],
+["Verify","Prove it works with unit, integration and acceptance tests, plus a security review before anything ships.","Automated test suite and defect log","Software Testing and Quality, Information Security"],
+["Release","Automate the path to production with continuous integration and delivery, and release in stages with a way back.","Tagged release and runbook","Cloud and DevOps, Industry Practicum"],
+["Operate","Monitor health, cost and user behaviour. Handle incidents and support real users.","Dashboards and incident reports","Cloud and DevOps, Enterprise Information Systems"],
+["Learn","Hold retrospectives and compare outcomes with the business goals set at the start. Feed what you learn back into the backlog.","Retrospective notes and benefits report","Business Intelligence and Analytics, Capstone Project I and II"]];
+let ps=0;
+function drawP(){document.querySelectorAll(".stage").forEach((b,i)=>b.setAttribute("aria-pressed",i==ps));const p=P[ps];$("#stageDetail").innerHTML=`<h3 style="margin-top:0">${ps+1}. ${p[0]}</h3><p style="margin:0">${p[1]}</p><dl><dt>You produce</dt><dd>${p[2]}</dd><dt>Where it is taught</dt><dd>${p[3]}</dd></dl>`}
+$("#stages").innerHTML=P.map((p,i)=>`<button class="stage" data-i="${i}" aria-pressed="false">${i+1}. ${p[0]}</button>`).join("");
+$("#stages").onclick=e=>{const b=e.target.closest(".stage");if(b){ps=+b.dataset.i;drawP()}};drawP();
+function show(id){document.querySelectorAll(".panel").forEach(p=>p.classList.toggle("on",p.id==id));document.querySelectorAll("#tabs button").forEach(b=>b.setAttribute("aria-selected",b.dataset.p==id));document.body.classList.toggle("showchat",id=="chat")}
+$("#tabs").onclick=e=>{const b=e.target.closest("button");if(b)show(b.dataset.p)};
+const ul=a=>"<ul>"+a.map(x=>"<li>"+x+"</li>").join("")+"</ul>";
+const mline=(m,n)=>`${m[0]} ${m[1]} (${m[2]} cr${n?", semester "+n:""})`;
+const semList=n=>`<strong>Semester ${n}</strong> (Year ${Math.ceil(n/2)}, ${S[n-1].reduce((a,m)=>a+m[2],0)} credits)`+ul(S[n-1].map(m=>mline(m)));
+const SW=new Set("what about tell which where when does have with from this that course there your show give list please would could semester year".split(" "));
+function reply(q){
+const t=q.toLowerCase();
+let y=+((t.match(/year\s*(\d)/)||[])[1]||0),s=+((t.match(/sem(?:ester)?\s*(\d)/)||[])[1]||0),sem=null;
+if(y>=1&&y<=4&&s>=1&&s<=2)sem=(y-1)*2+s;else if(s>=1&&s<=8)sem=s;
+const yr=(!sem&&y>=1&&y<=4)?y:null,day=DF.findIndex(d=>t.includes(d));
+if(/^(hi|hello|hey|help)\b/.test(t))return"Hello. I can list modules by semester or year, show a weekly timetable, explain the engineering process, and cover the calendar, exams, entry requirements and campus facilities. What would you like to know?";
+if(/timetable|schedule|time table|classes|lectures?\b|when.*(lab|lecture|class)/.test(t)||(day>=0&&sem)){
+if(!sem)return"Which semester? For example, try “timetable for semester 3”. Semesters run 1 to 8 across the four years, so Year 2 Semester 1 is semester 3.";
+let ss=sessions(sem).sort((a,b)=>a.d-b.d||a.s-b.s);if(day>=0)ss=ss.filter(x=>x.d==day);
+if(!ss.length)return"Nothing is scheduled that day in semester "+sem+".";
+return`<strong>Semester ${sem} timetable${day>=0?", "+D[day]:""}</strong>`+ul(ss.map(x=>`${D[x.d]} ${SL[x.s]}: ${x.m[0]} ${x.m[1]}, ${x.k} in ${x.v}`))}
+if(sem)return semList(sem);
+if(yr)return`<strong>Year ${yr}</strong>`+semList(2*yr-1)+semList(2*yr);
+if(/capstone|final.year|thesis|dissertation/.test(t))return"The capstone runs across Year 4. Capstone I (24 credits) is for scoping, designing and building a first release with a real client. Capstone II (36 credits) covers hardening, deployment and a final viva. Teams of three to four work with weekly supervision sessions.";
+if(/practicum|intern|placement|career|job|employ/.test(t))return"The Industry Practicum (24 credits, Year 3 Semester 2) places you with an employer for a structured work term, assessed on an employer report and a reflective portfolio. The careers office also runs CV clinics, an employer panel and a graduate showcase each May.";
+if(/process|sdlc|agile|devops|lifecycle|methodolog|how.*engineer/.test(t))return"Every project follows an eight-stage loop:"+ul(P.map((p,i)=>`${i+1}. <strong>${p[0]}</strong>: ${p[2].toLowerCase()}`))+"Open the Engineering process tab to explore each stage.";
+if(/exam|assess|grad(e|ing)|marks?\b|pass|fail|gpa|supplement/.test(t))return"Modules combine coursework (40 to 60 percent) with a final exam. Pass mark is 50. Grades: A 80+, B 70 to 79, C 60 to 69, D 50 to 59. You get one supplementary attempt per failed module. The capstone is assessed on product, report and viva.";
+if(/calendar|dates?\b|term\b|start|begin|break/.test(t))return"In the illustrative calendar, Semester 1 runs August to December and Semester 2 January to May. Each has 15 teaching weeks, one revision week and three exam weeks.";
+if(/entry|admission|apply|requirement|eligib|enrol/.test(t))return"Entry needs a senior secondary certificate or equivalent with credit-level Mathematics and English, plus one science or computing subject. No prior programming is needed.";
+if(/credit|duration|how long|how many/.test(t))return"The degree is four years over eight semesters. Each semester is 60 credits, so 480 in total.";
+if(/facilit|library|campus|amenit|wifi|incubator|lab\b|labs\b|club|sport|support|advis|counsel|tutor|mentor|housing/.test(t))return"On campus you get three 40-seat software labs, a business analysis studio, a cloud sandbox, a hardware bench, a library with 24-hour digital access, a writing centre, an innovation incubator, academic advisers, counselling, accessibility services and student clubs.";
+const tk=t.split(/\W+/).filter(w=>w.length>3&&!SW.has(w)),hits=[];
+S.forEach((a,i)=>a.forEach(m=>{if(tk.some(w=>m[1].toLowerCase().includes(w)))hits.push(mline(m,i+1))}));
+if(hits.length)return"Matching modules:"+ul(hits.slice(0,6));
+return"I can’t find that in the programme. Try a semester (“modules in semester 5”), a timetable (“Monday semester 2”), a topic (“security”), or ask about exams, the capstone or campus facilities."}
+const log=$("#log");
+function add(c,h,raw){const d=document.createElement("div");d.className="msg "+c;if(raw)d.innerHTML=h;else d.textContent=h;log.appendChild(d);log.scrollTop=log.scrollHeight}
+function ask(v){v=v.trim();if(!v)return;add("me",v);add("bot",reply(v),1)}
+$("#send").onclick=()=>{ask($("#q").value);$("#q").value=""};
+$("#q").onkeydown=e=>{if(e.key=="Enter"){e.preventDefault();$("#send").click()}};
+["Modules in semester 3","Timetable semester 1","Monday semester 4","Engineering process","Capstone","Exams and grading","Campus facilities"].forEach(c=>{const b=document.createElement("button");b.className="chip";b.textContent=c;b.onclick=()=>ask(c);$("#chips").appendChild(b)});
+add("bot","Welcome. Ask me about any module, semester, timetable, exam rule or campus service in this programme.");
+if(innerWidth<1000)show("chat");
+</script>
+</body>
+</html>
