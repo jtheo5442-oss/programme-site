@@ -1,0 +1,393 @@
+
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>BSc Software Engineering & Applied Business Computing</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#f2f4f1;--surf:#fff;--ink:#14201f;--mut:#566664;--line:#d3dbd8;--brand:#0f4c4a;--bi:#fff;--acc:#e0a100;--c:#0f4c4a;--b:#b4561b;--e:#5a4e9c;color-scheme:light;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e1514;--surf:#162120;--ink:#e6efed;--mut:#9db0ad;--line:#2a3a38;--brand:#5fc2bb;--bi:#0e1514;--acc:#f0b429;--c:#5fc2bb;--b:#e8935a;--e:#a99be6;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0e1514;--surf:#162120;--ink:#e6efed;--mut:#9db0ad;--line:#2a3a38;--brand:#5fc2bb;--bi:#0e1514;--acc:#f0b429;--c:#5fc2bb;--b:#e8935a;--e:#a99be6;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Newsreader,Georgia,serif}
+h1,h2,h3,button,.sans{font-family:"Bricolage Grotesque",system-ui,sans-serif}
+header{padding:40px 20px 8px;max-width:1180px;margin:0 auto}
+h1{font-size:clamp(28px,5vw,48px);line-height:1.08;margin:0 0 10px;max-width:20ch;letter-spacing:-.02em}
+header p{margin:0;color:var(--mut);max-width:60ch}
+nav{max-width:1180px;margin:18px auto 0;padding:0 20px;display:flex;gap:6px;flex-wrap:wrap}
+nav button,.chip,.sembtn{font-size:15px;border:1px solid var(--line);background:var(--surf);color:var(--ink);border-radius:999px;padding:7px 14px;cursor:pointer}
+nav button[aria-selected=true],.sembtn[aria-pressed=true],.stage[aria-pressed=true]{background:var(--brand);color:var(--bi);border-color:var(--brand)}
+button:focus-visible,input:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.wrap{max-width:1180px;margin:20px auto 40px;padding:0 20px;display:grid;gap:20px;grid-template-columns:1fr}
+@media(min-width:1000px){.wrap{grid-template-columns:minmax(0,1fr) 360px}#tab-chat{display:none}}
+.panel{display:none}.panel.on{display:block}
+h2{font-size:24px;margin:0 0 6px}h3{font-size:18px;margin:22px 0 8px}
+.lead{color:var(--mut);margin:0 0 14px;max-width:62ch}
+.legend{display:flex;gap:16px;flex-wrap:wrap;font-size:14px;color:var(--mut);margin-bottom:6px}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px}
+.sems{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
+.sem{background:var(--surf);border:1px solid var(--line);border-radius:6px;padding:14px 16px}
+.sem h4{margin:0 0 8px;font:700 16px "Bricolage Grotesque",sans-serif;display:flex;justify-content:space-between}
+.sem h4 span{color:var(--mut);font-weight:500}
+ul.m{list-style:none;margin:0;padding:0}
+ul.m li{display:grid;grid-template-columns:62px 1fr auto;gap:8px;padding:6px 0 6px 10px;border-left:4px solid var(--c);border-top:1px solid var(--line);font-size:16px}
+ul.m li:first-child{border-top:0}
+ul.m .t-b{border-left-color:var(--b)}ul.m .t-e{border-left-color:var(--e)}
+.code{font:600 13px/1.9 "Bricolage Grotesque",sans-serif;color:var(--mut)}.cr{color:var(--mut);font-size:14px}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;min-width:640px;background:var(--surf)}
+th,td{border:1px solid var(--line);padding:8px;vertical-align:top;font-size:15px;text-align:left}
+th{font-family:"Bricolage Grotesque",sans-serif;font-weight:700;background:var(--bg)}
+td.slot{white-space:nowrap;color:var(--mut);width:110px}
+.blk{border-left:4px solid var(--c);padding-left:8px}.blk.t-b{border-color:var(--b)}.blk.t-e{border-color:var(--e)}
+.blk small{display:block;color:var(--mut)}
+.row{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0}
+.stages{display:flex;gap:6px;flex-wrap:wrap;margin:12px 0}
+.stage{border:1px solid var(--line);background:var(--surf);color:var(--ink);border-radius:6px;padding:8px 12px;cursor:pointer;font-size:15px}
+.detail{background:var(--surf);border:1px solid var(--line);border-left:6px solid var(--acc);border-radius:6px;padding:16px 18px}
+.detail dt{font:700 14px "Bricolage Grotesque",sans-serif;margin-top:10px;color:var(--mut)}.detail dd{margin:2px 0 0}
+dl.k dt{font:700 15px "Bricolage Grotesque",sans-serif;margin-top:14px}dl.k dd{margin:2px 0 0;color:var(--mut)}
+aside#chat{background:var(--surf);border:1px solid var(--line);border-radius:6px;display:none;flex-direction:column;height:min(640px,78vh);position:sticky;top:12px;align-self:start}
+@media(min-width:1000px){aside#chat{display:flex}}
+body.showchat aside#chat{display:flex}body.showchat #main{display:none}
+#chat h2{font-size:18px;padding:14px 16px 0;margin:0}
+#log{flex:1;overflow-y:auto;padding:10px 16px;display:flex;flex-direction:column;gap:10px}
+.msg{max-width:92%;padding:9px 12px;border-radius:8px;font-size:16px;line-height:1.45}
+.bot{background:var(--bg);align-self:flex-start}.me{background:var(--brand);color:var(--bi);align-self:flex-end}
+.msg ul{margin:6px 0 0;padding-left:18px}
+.msg pre{background:var(--surf);border:1px solid var(--line);border-radius:6px;padding:8px;overflow-x:auto;white-space:pre-wrap;margin:6px 0;font-size:14px}.msg code{font-size:.92em}
+.chips{display:flex;gap:6px;flex-wrap:wrap;padding:0 16px 8px}.chip{font-size:13px;padding:5px 10px}
+.in{display:flex;gap:8px;padding:10px 16px 14px;border-top:1px solid var(--line)}
+.in input{flex:1;min-width:0;font:inherit;font-size:16px;padding:8px 10px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink)}
+.in button{background:var(--brand);color:var(--bi);border:0;border-radius:6px;padding:8px 16px;font-size:15px;cursor:pointer}
+@media (prefers-reduced-motion:no-preference){.panel.on{animation:f .15s ease-out}@keyframes f{from{opacity:.4}to{opacity:1}}}
+
+/* Sign-in */
+#login{min-height:100vh;display:grid;place-items:center;padding:24px}
+.logincard{background:var(--surf);border:1px solid var(--line);border-left:6px solid var(--acc);border-radius:6px;padding:28px 26px;max-width:420px;width:100%}
+.logincard h1{font-size:28px;max-width:none;margin:0 0 8px}
+.logincard p{color:var(--mut);margin:0 0 20px}
+#gbtn{display:flex;justify-content:center;min-height:44px}
+#err{color:#b3261e;font-size:15px;margin:14px 0 0;min-height:1em}
+@media (prefers-color-scheme:dark){#err{color:#ff8a80}}
+.userbar{max-width:1180px;margin:0 auto;padding:12px 20px 0;display:flex;justify-content:flex-end;align-items:center;gap:10px;font-size:14px;color:var(--mut)}
+.userbar button{font-size:14px;border:1px solid var(--line);background:var(--surf);color:var(--ink);border-radius:999px;padding:5px 12px;cursor:pointer}
+.st{font:600 12px "Bricolage Grotesque",sans-serif;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:999px;padding:2px 9px;cursor:pointer;margin-top:4px}
+.st.s1{background:var(--acc);color:#14201f;border-color:var(--acc)}.st.s2{background:var(--brand);color:var(--bi);border-color:var(--brand)}
+.pbar{background:var(--surf);border:1px solid var(--line);border-radius:6px;padding:12px 14px;margin:0 0 6px}
+.bar{height:8px;background:var(--line);border-radius:99px;margin:8px 0;overflow:hidden}.bar i{display:block;height:100%;background:var(--brand)}
+.acts{margin-top:6px}#chat h2 .st{float:right;margin:0}
+.opt{display:block;width:100%;text-align:left;font:inherit;font-size:16px;background:var(--surf);color:var(--ink);border:1px solid var(--line);border-radius:6px;padding:10px 12px;margin:6px 0;cursor:pointer}
+.opt.ok{border-color:#1b8a4a;background:rgba(27,138,74,.14)}.opt.no{border-color:#b3261e;background:rgba(179,38,30,.12)}
+.f2{display:grid;gap:8px;max-width:560px;margin:10px 0}.f2 input,.f2 select,.f2 textarea{font:inherit;font-size:16px;padding:8px 10px;border:1px solid var(--line);border-radius:6px;background:var(--surf);color:var(--ink);width:100%}
+.btn{background:var(--brand);color:var(--bi);border:0;border-radius:6px;padding:9px 16px;font-size:15px;cursor:pointer}.btn:disabled{opacity:.5}
+.src{display:block;color:var(--mut);font-size:13px;margin-top:6px}
+</style>
+<meta name="theme-color" content="#0f4c4a"><meta name="apple-mobile-web-app-capable" content="yes">
+</head>
+<body>
+
+<section id="login">
+<div class="logincard">
+<h1>Software Engineering & Applied Business Computing</h1>
+<p>Sign in with your Google account to view the programme and use the assistant.</p>
+<div id="gbtn"></div>
+<p id="err" role="alert"></p>
+</div>
+</section>
+
+<div id="app" hidden>
+<div class="userbar"><span id="who"></span><button id="out" type="button">Sign out</button></div>
+<header>
+<h1>Software Engineering & Applied Business Computing</h1>
+<p>A four-year BSc (Hons) that teaches you to build software and to make it pay for the organisation that needs it. Eight semesters, 480 credits, one capstone, one industry practicum.</p>
+</header>
+<nav role="tablist" id="tabs">
+<button role="tab" aria-selected="true" data-p="cur">Curriculum</button>
+<button role="tab" aria-selected="false" data-p="tt">Timetable</button>
+<button role="tab" aria-selected="false" data-p="pr">Engineering process</button>
+<button role="tab" aria-selected="false" data-p="cm">Campus & assessment</button>
+<button role="tab" aria-selected="false" data-p="sd">Study</button>
+<button role="tab" aria-selected="false" data-p="qz">Quiz</button>
+<button role="tab" aria-selected="false" data-p="th">Teach</button>
+<button role="tab" aria-selected="false" data-p="chat" id="tab-chat">Ask the assistant</button>
+</nav>
+<div class="wrap">
+<main id="main">
+<section class="panel on" id="cur">
+<h2>Eight semesters, module by module</h2>
+<p class="lead">Each semester carries 60 credits. Technical foundations come first, business depth builds in years two and three, and year four joins both in the capstone.</p>
+<div class="legend"><span><i style="background:var(--c)"></i>Core computing</span><span><i style="background:var(--b)"></i>Business and applied</span><span><i style="background:var(--e)"></i>Elective</span></div>
+<div id="curBody"></div>
+</section>
+<section class="panel" id="tt">
+<h2>Weekly timetable</h2>
+<p class="lead">Every semester is clash-free: one lecture and one lab, workshop or supervision session per module each week.</p>
+<div class="row" id="semBtns"></div>
+<div class="scroll"><table id="ttTable"></table></div>
+<p class="lead" style="margin-top:10px">Lunch and independent study run from 11:00 to 14:00. Evenings are kept free for clubs, tutoring and part-time work.</p>
+</section>
+<section class="panel" id="pr">
+<h2>How we engineer software</h2>
+<p class="lead">Students work through the same eight-stage loop from year one. Choose a stage to see what happens, what you produce and where it is taught.</p>
+<div class="stages" id="stages"></div>
+<div class="detail" id="stageDetail"></div>
+</section>
+<section class="panel" id="cm">
+<h2>Campus, calendar and assessment</h2>
+<p class="lead">These are this programme’s own calendar, assessment rules and facilities. If your institution’s published rules differ, follow your institution.</p>
+<dl class="k">
+<dt>Academic calendar (illustrative)</dt><dd>Semester 1 runs August to December and Semester 2 January to May. Each has 15 teaching weeks, one revision week and three examination weeks, with a mid-semester break in between.</dd>
+<dt>Assessment</dt><dd>Most modules combine coursework (40 to 60 percent) with a final exam. Capstone work is assessed on the working product, the report and a viva. The practicum is assessed on an employer report and a reflective portfolio.</dd>
+<dt>Grading</dt><dd>A is 80 and above, B is 70 to 79, C is 60 to 69, D is 50 to 59. Below 50 is a fail, with one supplementary attempt per module.</dd>
+<dt>Entry requirements</dt><dd>A senior secondary certificate or equivalent with credit-level Mathematics and English, plus one science or computing subject. No prior programming is assumed.</dd>
+<dt>Labs and studios</dt><dd>Three 40-seat software labs, a business analysis studio, a cloud sandbox with student credits and a hardware bench for IoT projects.</dd>
+<dt>Library and learning</dt><dd>Reading rooms, 24-hour digital collections, a writing centre and weekly peer-led tutorials for first-year modules.</dd>
+<dt>Careers and enterprise</dt><dd>An innovation incubator, an employer panel for the practicum, CV and interview clinics, and a graduate showcase each May.</dd>
+<dt>Student support</dt><dd>Academic advisers, counselling, accessibility services, financial aid advice and student clubs for coding, robotics, entrepreneurship and sport.</dd>
+</dl>
+</section>
+<section class="panel" id="sd"><h2>Study</h2>
+<div class="pbar"><b>Focus timer</b><div id="tm" style="font:700 44px 'Bricolage Grotesque',sans-serif">25:00</div>
+<div class="row"><button class="chip" id="t1">Start</button><button class="chip" id="t2">Reset</button><button class="chip" id="t3">Focus 25</button><button class="chip" id="t4">Break 5</button></div><small id="ts"></small></div>
+<h3>Flashcard decks</h3><p class="lead">In the tutor, focus a module and tap Flashcards, then tap Save as deck under the answer.</p><div id="decks"></div><div id="rev"></div></section>
+<section class="panel" id="qz"><h2>Quiz and exam practice</h2>
+<p class="lead">Pick a module and the tutor writes fresh multiple-choice questions from your course notes and general knowledge. Exam mode holds the answers back until the end.</p>
+<form class="f2" id="qzf"><select id="qm" aria-label="Module"></select><input id="qt" placeholder="Topic (optional), e.g. normalisation" aria-label="Topic"><select id="qn" aria-label="Number of questions"><option>5</option><option>10</option></select><label><input type="checkbox" id="qe" style="width:auto"> Exam mode</label><button class="btn" id="qgo">Start</button></form>
+<p id="qerr" role="alert"></p><div id="qbody"></div></section>
+<section class="panel" id="th"><h2>Teach the tutor</h2>
+<p class="lead">Paste lecture notes, definitions, worked examples or past-paper answers. For every question the tutor finds the best matching notes and says when it uses them.</p>
+<div id="thbody"></div></section>
+</main>
+<aside id="chat">
+<h2>Programme tutor <button id="newchat" class="st" type="button">New chat</button></h2>
+<div id="log" aria-live="polite"></div>
+<div class="chips" id="chips"></div>
+<div class="in"><input id="q" placeholder="Ask me anything about your studies…" aria-label="Your question" autocomplete="off"><button id="talk" type="button">Talk</button><button id="mic" type="button" aria-label="Speak">🎤</button><button id="send">Send</button></div>
+</aside>
+</div>
+</div>
+
+<!-- Google sign-in (Google Identity Services + Firebase Authentication) -->
+<script src="https://accounts.google.com/gsi/client" async defer></script>
+<script type="module">
+import {initializeApp} from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
+import {getAuth,GoogleAuthProvider,signInWithCredential,onAuthStateChanged,signOut} from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
+
+const firebaseConfig={
+  apiKey:"AIzaSyAZLR6AOWFHvWCJVkQLFk3hJt4ys1dULRs",
+  authDomain:"artifactchatbot.firebaseapp.com",
+  projectId:"artifactchatbot",
+  storageBucket:"artifactchatbot.firebasestorage.app",
+  messagingSenderId:"864261489653",
+  appId:"1:864261489653:web:d4f5adb5236e4157fdd6bc"
+};
+const GOOGLE_CLIENT_ID="864261489653-pqgg30avn70nn3gdj5flfc2bit1ho5i5.apps.googleusercontent.com";
+
+const loginEl=document.getElementById("login"),appEl=document.getElementById("app"),errEl=document.getElementById("err");
+const auth=getAuth(initializeApp(firebaseConfig));
+window.getIdToken=()=>auth.currentUser?auth.currentUser.getIdToken():Promise.reject(new Error("Please sign in again."));
+
+document.getElementById("out").onclick=()=>{
+  try{google.accounts.id.disableAutoSelect()}catch(e){}
+  signOut(auth);
+};
+onAuthStateChanged(auth,u=>{
+  loginEl.hidden=!!u;appEl.hidden=!u;if(window.onUser)window.onUser(u);
+  document.getElementById("who").textContent=u?(u.displayName||u.email||""):"";
+});
+
+function setup(){
+  google.accounts.id.initialize({
+    client_id:GOOGLE_CLIENT_ID,
+    callback:async r=>{
+      errEl.textContent="";
+      try{await signInWithCredential(auth,GoogleAuthProvider.credential(r.credential))}
+      catch(e){errEl.textContent="Sign-in failed ("+(e.code||"unknown error")+"). Please try again."}
+    }
+  });
+  const dark=matchMedia("(prefers-color-scheme: dark)").matches;
+  google.accounts.id.renderButton(document.getElementById("gbtn"),{
+    theme:dark?"filled_black":"outline",size:"large",text:"continue_with",
+    shape:"rectangular",width:Math.max(200,Math.min(340,innerWidth-110))
+  });
+}
+let tries=0;
+(function wait(){
+  if(window.google&&google.accounts&&google.accounts.id)setup();
+  else if(tries++<100)setTimeout(wait,100);
+  else errEl.textContent="Could not load Google sign-in. Check your connection and reload.";
+})();
+</script>
+
+<script>
+const S=[
+[["CSE101","Programming Fundamentals",12,"c"],["MAT101","Discrete Mathematics",12,"c"],["CSE102","Computing Systems",12,"c"],["BUS101","Business and Organisations",12,"b"],["COM101","Academic and Professional Skills",12,"b"]],
+[["CSE111","Object-Oriented Programming",12,"c"],["CSE112","Data Structures and Algorithms",12,"c"],["CSE113","Databases I",12,"c"],["BUS111","Accounting for Computing",12,"b"],["CSE114","Web Fundamentals",12,"c"]],
+[["SWE201","Software Engineering Principles",12,"c"],["CSE211","Databases II and Data Modelling",12,"c"],["CSE212","Operating Systems and Networks",12,"c"],["BUS201","Business Analysis and Requirements",12,"b"],["MAT201","Statistics for Computing",12,"c"]],
+[["SWE211","Web and Mobile Development",12,"c"],["SWE212","Software Design and Architecture",12,"c"],["BUS211","Enterprise Information Systems",12,"b"],["CSE213","Human-Computer Interaction",12,"c"],["BUS212","Agile Project Management",12,"b"]],
+[["SWE301","Cloud and DevOps",12,"c"],["SWE302","Software Testing and Quality",12,"c"],["BUS301","Business Intelligence and Analytics",12,"b"],["CSE301","Information Security",12,"c"],["ELE301","Data Engineering",12,"e"]],
+[["SWE311","Industry Practicum",24,"b"],["CSE311","Applied Machine Learning",12,"c"],["BUS311","Digital Entrepreneurship",12,"b"],["ELE311","Fintech and Digital Payments",12,"e"]],
+[["SWE401","Capstone Project I",24,"c"],["SWE402","Enterprise Architecture",12,"b"],["BUS401","Ethics, Law and Governance",12,"b"],["ELE401","Generative AI and LLM Engineering",12,"e"]],
+[["SWE411","Capstone Project II",36,"c"],["BUS411","Digital Transformation Strategy",12,"b"],["ELE411","Product Management",12,"e"]]];
+const D=["Mon","Tue","Wed","Thu","Fri"],DF=["monday","tuesday","wednesday","thursday","friday"],SL=["09:00–11:00","14:00–16:00"];
+const $=s=>document.querySelector(s);
+function sessions(n){const o=[];S[n-1].forEach((m,i)=>{const two=/Capstone|Practicum/.test(m[1])?"Supervision":m[3]=="b"?"Workshop":"Lab";const v=two=="Lab"?"Software Lab "+(1+i%3):two=="Workshop"?"Business Studio":"Project Studio";o.push({d:i%5,s:0,m,k:"Lecture",v:"Hall "+"ABC"[i%3]});o.push({d:(i+2)%5,s:1,m,k:two,v});});return o}
+const ALL=S.flatMap(a=>a),ST=["Not started","Learning","Confident"];
+let UID="x",prog={},focus=null,hist=[],busy=false;
+const get=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))||d}catch(e){return d}},put=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+const pk=()=>"prog:"+UID,ck=()=>"chat:"+UID;
+const li=m=>`<li class="t-${m[3]}"><span class="code">${m[0]}</span><span>${m[1]}<br><button class="st s${prog[m[0]]||0}" data-st="${m[0]}">${ST[prog[m[0]]||0]}</button> <button class="st" data-ask="${m[0]}">Ask tutor</button></span><span class="cr">${m[2]} cr</span></li>`;
+function progBar(){const pc=Math.round(100*ALL.reduce((a,m)=>a+[0,.5,1][prog[m[0]]||0],0)/ALL.length),nx=ALL.find(m=>prog[m[0]]==1)||ALL.find(m=>!prog[m[0]]);
+return`<div class="pbar"><b>${pc}% of the degree mastered</b><div class="bar"><i style="width:${pc}%"></i></div><small>Tap a status to move it on: Not started, Learning, Confident.${nx?` Study next: <button class="st" data-ask="${nx[0]}">${nx[0]} ${nx[1]}</button>`:""}</small></div>`}
+const semHtml=n=>`<div class="sem"><h4>Semester ${n}<span>Year ${Math.ceil(n/2)}, ${S[n-1].reduce((a,m)=>a+m[2],0)} credits</span></h4><ul class="m">${S[n-1].map(li).join("")}</ul></div>`;
+function renderCur(){$("#curBody").innerHTML=progBar()+[1,2,3,4].map(y=>`<h3>Year ${y}</h3><div class="sems">${semHtml(2*y-1)}${semHtml(2*y)}</div>`).join("");}renderCur();
+let cur=1;
+function drawTT(){document.querySelectorAll(".sembtn").forEach(b=>b.setAttribute("aria-pressed",+b.dataset.n==cur));const ss=sessions(cur);
+$("#ttTable").innerHTML="<tr><th>Time</th>"+D.map(d=>"<th>"+d+"</th>").join("")+"</tr>"+SL.map((t,si)=>`<tr><td class="slot">${t}</td>`+D.map((_,di)=>{const x=ss.find(z=>z.d==di&&z.s==si);return x?`<td><div class="blk t-${x.m[3]}"><strong>${x.m[0]}</strong> ${x.m[1]}<small>${x.k}, ${x.v}</small></div></td>`:"<td></td>"}).join("")+"</tr>").join("")}
+$("#semBtns").innerHTML=S.map((_,i)=>`<button class="sembtn" data-n="${i+1}" aria-pressed="false">Sem ${i+1}</button>`).join("");
+$("#semBtns").onclick=e=>{const b=e.target.closest(".sembtn");if(b){cur=+b.dataset.n;drawTT()}};drawTT();
+const P=[
+["Discover","Meet the people who have the problem. Observe how work happens today and map who is affected.","Problem statement and stakeholder map","Business and Organisations, Business Analysis and Requirements"],
+["Define","Turn findings into user stories, acceptance criteria and measurable success targets. Agree what is in and out of scope.","Prioritised product backlog","Software Engineering Principles, Agile Project Management"],
+["Design","Choose an architecture, model the data and sketch the interface. Record each major decision and why it was made.","Architecture decision records, data models, wireframes","Databases II, Software Design and Architecture, Human-Computer Interaction"],
+["Build","Work in short sprints with version control, pair programming and code review. Ship small increments that run.","Working software in a shared repository","Programming Fundamentals, Object-Oriented Programming, Web and Mobile Development"],
+["Verify","Prove it works with unit, integration and acceptance tests, plus a security review before anything ships.","Automated test suite and defect log","Software Testing and Quality, Information Security"],
+["Release","Automate the path to production with continuous integration and delivery, and release in stages with a way back.","Tagged release and runbook","Cloud and DevOps, Industry Practicum"],
+["Operate","Monitor health, cost and user behaviour. Handle incidents and support real users.","Dashboards and incident reports","Cloud and DevOps, Enterprise Information Systems"],
+["Learn","Hold retrospectives and compare outcomes with the business goals set at the start. Feed what you learn back into the backlog.","Retrospective notes and benefits report","Business Intelligence and Analytics, Capstone Project I and II"]];
+let ps=0;
+function drawP(){document.querySelectorAll(".stage").forEach((b,i)=>b.setAttribute("aria-pressed",i==ps));const p=P[ps];$("#stageDetail").innerHTML=`<h3 style="margin-top:0">${ps+1}. ${p[0]}</h3><p style="margin:0">${p[1]}</p><dl><dt>You produce</dt><dd>${p[2]}</dd><dt>Where it is taught</dt><dd>${p[3]}</dd></dl>`}
+$("#stages").innerHTML=P.map((p,i)=>`<button class="stage" data-i="${i}" aria-pressed="false">${i+1}. ${p[0]}</button>`).join("");
+$("#stages").onclick=e=>{const b=e.target.closest(".stage");if(b){ps=+b.dataset.i;drawP()}};drawP();
+function show(id){document.querySelectorAll(".panel").forEach(p=>p.classList.toggle("on",p.id==id));document.querySelectorAll("#tabs button").forEach(b=>b.setAttribute("aria-selected",b.dataset.p==id));document.body.classList.toggle("showchat",id=="chat");if(id=="qz"&&focus)$("#qm").value=focus[0];if(id=="th")loadTh()}
+$("#tabs").onclick=e=>{const b=e.target.closest("button");if(b)show(b.dataset.p)};
+const ul=a=>"<ul>"+a.map(x=>"<li>"+x+"</li>").join("")+"</ul>";
+const mline=(m,n)=>`${m[0]} ${m[1]} (${m[2]} cr${n?", semester "+n:""})`;
+const semList=n=>`<strong>Semester ${n}</strong> (Year ${Math.ceil(n/2)}, ${S[n-1].reduce((a,m)=>a+m[2],0)} credits)`+ul(S[n-1].map(m=>mline(m)));
+const SW=new Set("what about tell which where when does have with from this that course there your show give list please would could semester year".split(" "));
+function reply(q){
+const t=q.toLowerCase();
+let y=+((t.match(/year\s*(\d)/)||[])[1]||0),s=+((t.match(/sem(?:ester)?\s*(\d)/)||[])[1]||0),sem=null;
+if(y>=1&&y<=4&&s>=1&&s<=2)sem=(y-1)*2+s;else if(s>=1&&s<=8)sem=s;
+const yr=(!sem&&y>=1&&y<=4)?y:null,day=DF.findIndex(d=>t.includes(d));
+if(/^(hi|hello|hey|help)\b/.test(t))return"Hello. I can list modules by semester or year, show a weekly timetable, explain the engineering process, and cover the calendar, exams, entry requirements and campus facilities. What would you like to know?";
+if(/timetable|schedule|time table|classes|lectures?\b|when.*(lab|lecture|class)/.test(t)||(day>=0&&sem)){
+if(!sem)return"Which semester? For example, try “timetable for semester 3”. Semesters run 1 to 8 across the four years, so Year 2 Semester 1 is semester 3.";
+let ss=sessions(sem).sort((a,b)=>a.d-b.d||a.s-b.s);if(day>=0)ss=ss.filter(x=>x.d==day);
+if(!ss.length)return"Nothing is scheduled that day in semester "+sem+".";
+return`<strong>Semester ${sem} timetable${day>=0?", "+D[day]:""}</strong>`+ul(ss.map(x=>`${D[x.d]} ${SL[x.s]}: ${x.m[0]} ${x.m[1]}, ${x.k} in ${x.v}`))}
+if(sem)return semList(sem);
+if(yr)return`<strong>Year ${yr}</strong>`+semList(2*yr-1)+semList(2*yr);
+if(/capstone|final.year|thesis|dissertation/.test(t))return"The capstone runs across Year 4. Capstone I (24 credits) is for scoping, designing and building a first release with a real client. Capstone II (36 credits) covers hardening, deployment and a final viva. Teams of three to four work with weekly supervision sessions.";
+if(/practicum|intern|placement|career|job|employ/.test(t))return"The Industry Practicum (24 credits, Year 3 Semester 2) places you with an employer for a structured work term, assessed on an employer report and a reflective portfolio. The careers office also runs CV clinics, an employer panel and a graduate showcase each May.";
+if(/process|sdlc|agile|devops|lifecycle|methodolog|how.*engineer/.test(t))return"Every project follows an eight-stage loop:"+ul(P.map((p,i)=>`${i+1}. <strong>${p[0]}</strong>: ${p[2].toLowerCase()}`))+"Open the Engineering process tab to explore each stage.";
+if(/exam|assess|grad(e|ing)|marks?\b|pass|fail|gpa|supplement/.test(t))return"Per this programme\u2019s own rules. Modules combine coursework (40 to 60 percent) with a final exam. Pass mark is 50. Grades: A 80+, B 70 to 79, C 60 to 69, D 50 to 59. You get one supplementary attempt per failed module. The capstone is assessed on product, report and viva.";
+if(/calendar|dates?\b|term\b|start|begin|break/.test(t))return"In the illustrative calendar, Semester 1 runs August to December and Semester 2 January to May. Each has 15 teaching weeks, one revision week and three exam weeks.";
+if(/entry|admission|apply|requirement|eligib|enrol/.test(t))return"Per this programme\u2019s own rules. Entry needs a senior secondary certificate or equivalent with credit-level Mathematics and English, plus one science or computing subject. No prior programming is needed.";
+if(/credit|duration|how long|how many/.test(t))return"The degree is four years over eight semesters. Each semester is 60 credits, so 480 in total.";
+if(/facilit|library|campus|amenit|wifi|incubator|lab\b|labs\b|club|sport|support|advis|counsel|tutor|mentor|housing/.test(t))return"Per this programme\u2019s own rules. On campus you get three 40-seat software labs, a business analysis studio, a cloud sandbox, a hardware bench, a library with 24-hour digital access, a writing centre, an innovation incubator, academic advisers, counselling, accessibility services and student clubs.";
+const tk=t.split(/\W+/).filter(w=>w.length>3&&!SW.has(w)),hits=[];
+S.forEach((a,i)=>a.forEach(m=>{if(tk.some(w=>m[1].toLowerCase().includes(w)))hits.push(mline(m,i+1))}));
+if(hits.length)return"Matching modules:"+ul(hits.slice(0,6));
+return"I can’t find that in the programme. Try a semester (“modules in semester 5”), a timetable (“Monday semester 2”), a topic (“security”), or ask about exams, the capstone or campus facilities."}
+const log=$("#log");
+function add(c,h,raw){const d=document.createElement("div");d.className="msg "+c;if(raw)d.innerHTML=h;else d.textContent=h;log.appendChild(d);log.scrollTop=log.scrollHeight;return d}
+const WORKER_URL="https://round-boat-1623.jtheo5442.workers.dev";
+const WELCOME="Welcome. I am your programme tutor. Ask me to explain a concept, debug code, quiz you, plan your study time, or tell you about modules, timetables and exams. Tap Ask tutor on any module to focus on it.";
+function fmt(t){return t.split("```").map((p,i)=>{const e=p.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+if(i%2)return"<pre><code>"+e.replace(/^[\w+-]*\n/,"")+"</code></pre>";
+return e.replace(/`([^`\n]+)`/g,"<code>$1</code>").replace(/\*\*([^*\n]+)\*\*/g,"<strong>$1</strong>").replace(/\n/g,"<br>")}).join("")}
+function bot(t,src){const d=add("bot",fmt(t),1);d.dataset.raw=t;if(src&&src.length)d.insertAdjacentHTML("beforeend",'<span class="src">From your notes: '+src.map(esc).join(", ")+'</span>');d.insertAdjacentHTML("beforeend",'<div class="acts"><button class="st" data-a="copy">Copy</button> <button class="st" data-a="say">Read aloud</button>'+(parseCards(t).length>1?' <button class="st" data-a="deck">Save as deck</button>':"")+'</div>');return d}
+const strip=c=>c.replace(/^(\[[^\]]*\]\s*)+/,"");
+function loadChat(){log.innerHTML="";hist=get(ck(),[]);hist.forEach(m=>m.role=="user"?add("me",strip(m.content)):bot(m.content));if(!hist.length)add("bot",WELCOME);drawChips()}
+function setFocus(code){focus=ALL.find(m=>m[0]==code)||null;if(innerWidth<1000)show("chat");if(focus)add("bot","Focused on "+focus[0]+" "+focus[1]+". Pick how you want to study it.");drawChips()}
+function drawChips(){const c=$("#chips");c.innerHTML="";const L=focus?[["Explain it","Explain the key ideas of this module simply, with examples."],["Quiz me","Quiz me on this module, one question at a time."],["Exam practice","Give me exam-style questions on this module."],["Summary","Give me a one-page revision summary of this module."],["Flashcards","Make 8 flashcards on this module as lines starting Q: and A:."],["Clear focus",null]]:[["Quiz me on databases","Quiz me on databases, one question at a time."],["Explain recursion simply","Explain recursion simply."],["Make me a study plan","Make me a study plan. Ask what I am studying and my exam date."],["Timetable semester 1","Timetable semester 1"],["Exams and grading","Exams and grading"]];
+L.forEach(([l,q])=>{const b=document.createElement("button");b.className="chip";b.textContent=l;b.onclick=()=>q===null?(focus=null,drawChips()):ask(q);c.appendChild(b)})}
+let voice=false,rec=null,got=false;
+const speak=t=>{const u=new SpeechSynthesisUtterance(t.replace(/[`*#_]/g,""));u.rate=1.02;speechSynthesis.speak(u);return u};
+function sayNew(t,from){const c=t.slice(from),k=Math.max(c.lastIndexOf(". "),c.lastIndexOf("? "),c.lastIndexOf("! "),c.lastIndexOf("\n"));if(k<0)return from;speak(c.slice(0,k+1));return from+k+1}
+function listen(){if(!SR||!voice||busy)return;got=false;rec=new SR();rec.lang=navigator.language||"en-US";rec.onresult=e=>{got=true;ask(e.results[0][0].transcript)};rec.onend=()=>{if(voice&&!got&&!busy&&!speechSynthesis.speaking)setTimeout(listen,300)};try{rec.start()}catch(e){}}
+function afterVoice(full,sp){const rest=full.slice(sp).trim();if(rest)speak(rest);const w=()=>speechSynthesis.speaking?setTimeout(w,200):listen();w()}
+const LOCAL=/timetable|schedule|time table|\bsem(ester)?\s*\d|year\s*\d|grading|assessed|entry requirement|admission|calendar|facilit/i;
+async function api(path,body){const tok=await window.getIdToken();const r=await fetch(WORKER_URL+path,{method:"POST",headers:{"Content-Type":"application/json",Authorization:"Bearer "+tok},body:JSON.stringify(body)});const j=await r.json().catch(()=>({}));if(!r.ok)throw new Error(j.error||"Request failed ("+r.status+")");return j}
+async function ask(v){v=v.trim();if(!v||busy)return;add("me",v);
+if(WORKER_URL.indexOf("PASTE")==0||LOCAL.test(v)){add("bot",reply(v),1);return}
+if(!navigator.onLine){add("bot","You are offline. The tutor needs internet, but your modules, progress, timer and flashcards still work.");return}
+busy=true;const vp=voice?"[Voice chat: reply like a friendly tutor speaking aloud, 2 to 4 short sentences, no lists, no code, no markdown, then ask one follow-up question.] ":"",d=add("bot","Thinking\u2026");
+try{const j=await api("/chat",{message:vp+v,module:focus?focus[0]+" "+focus[1]:null});
+d.remove();hist.push({role:"user",content:v},{role:"assistant",content:j.reply});hist=hist.slice(-40);put(ck(),hist);bot(j.reply,j.sources);if(voice)afterVoice(j.reply,0)}
+catch(e){d.textContent="Sorry, the tutor could not answer just now. "+(e.message||"")}
+busy=false;log.scrollTop=log.scrollHeight}
+$("#send").onclick=()=>{ask($("#q").value);$("#q").value=""};
+$("#q").onkeydown=e=>{if(e.key=="Enter"){e.preventDefault();$("#send").click()}};
+$("#newchat").onclick=()=>{hist=[];put(ck(),[]);focus=null;loadChat();if(WORKER_URL.indexOf("PASTE")!=0)api("/chat",{newChat:true,message:""}).catch(()=>{})};
+$("#log").onclick=e=>{const b=e.target.closest("[data-a]");if(!b)return;const t=b.closest(".msg").dataset.raw||"";
+if(b.dataset.a=="deck"){saveDeck(parseCards(t));b.textContent="Saved";return}
+if(b.dataset.a=="copy"){navigator.clipboard&&navigator.clipboard.writeText(t);b.textContent="Copied"}
+else if(window.speechSynthesis){speechSynthesis.cancel();speechSynthesis.speak(new SpeechSynthesisUtterance(t.replace(/[`*#]/g,"")))}};
+$("#curBody").onclick=e=>{const b=e.target.closest("button");if(!b)return;
+if(b.dataset.st){prog[b.dataset.st]=((prog[b.dataset.st]||0)+1)%3;put(pk(),prog);renderCur()}else if(b.dataset.ask)setFocus(b.dataset.ask)};
+const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+if(!SR)$("#mic").hidden=true;else $("#mic").onclick=()=>{const r=new SR();r.lang=navigator.language||"en-US";r.onresult=e=>{$("#q").value=e.results[0][0].transcript;$("#send").click()};r.start()};
+const esc=t=>t.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+let decks=[],rv=null,tmode=25,left=1500,end=0,tid=null;
+const today=()=>new Date().toISOString().slice(0,10),fm=x=>String(Math.floor(x/60)).padStart(2,"0")+":"+String(x%60).padStart(2,"0");
+function parseCards(t){const r=[];t.replace(/(?:^|\n)\s*(?:\*\*)?Q\d*[:.)](?:\*\*)?\s*([^\n]+)\n+\s*(?:\*\*)?A\d*[:.)](?:\*\*)?\s*([^\n]+)/g,(_,q,a)=>r.push({q:q.trim(),a:a.trim(),n:0}));return r}
+function saveDeck(c){if(!c.length)return;decks.push({name:focus?focus[0]+" "+focus[1]:"My deck "+(decks.length+1),cards:c});put("deck:"+UID,decks);renderDecks()}
+function renderDecks(){$("#decks").innerHTML=decks.length?decks.map((d,i)=>`<div class="pbar"><b>${esc(d.name)}</b><br><small>${d.cards.length} cards, ${d.cards.filter(c=>c.n>=3).length} mastered</small><br><button class="st" data-r="${i}">Review</button> <button class="st" data-x="${i}">Delete</button></div>`).join(""):"<p class='lead'>No decks yet.</p>"}
+function drawRev(){const el=$("#rev");if(!rv){el.innerHTML="";return}const d=decks[rv.i];if(!rv.q.length){el.innerHTML='<div class="detail"><b>Deck complete. Well done.</b></div>';rv=null;return}const c=d.cards[rv.q[0]];
+el.innerHTML=`<div class="detail"><small>${rv.q.length} left in ${esc(d.name)}</small><p><b>${esc(c.q)}</b></p>${rv.f?`<p>${esc(c.a)}</p><button class="chip" data-g="1">Got it</button> <button class="chip" data-g="0">Again</button>`:`<button class="chip" data-g="f">Show answer</button>`}</div>`}
+$("#decks").onclick=e=>{const b=e.target.closest("button");if(!b)return;if(b.dataset.r!=null){const d=decks[+b.dataset.r];rv={i:+b.dataset.r,f:false,q:d.cards.map((c,k)=>k).filter(k=>d.cards[k].n<3).sort(()=>Math.random()-.5)};drawRev()}else if(b.dataset.x!=null){decks.splice(+b.dataset.x,1);put("deck:"+UID,decks);rv=null;renderDecks();drawRev()}};
+$("#rev").onclick=e=>{const b=e.target.closest("button");if(!b||!rv)return;const g=b.dataset.g,d=decks[rv.i];
+if(g=="f")rv.f=true;else{const k=rv.q.shift();if(g=="1")d.cards[k].n++;else rv.q.push(k);rv.f=false;put("deck:"+UID,decks);renderDecks()}drawRev()};
+function streak(st){let n=0,x=new Date();while(st[x.toISOString().slice(0,10)]){n++;x.setDate(x.getDate()-1)}return n}
+function tdraw(){$("#tm").textContent=fm(Math.max(0,left));const st=get("stat:"+UID,{});$("#ts").textContent="Today: "+(st[today()]||0)+" min focused. Streak: "+streak(st)+" days."}
+function tick(){left=Math.round((end-Date.now())/1000);if(left<=0){clearInterval(tid);tid=null;left=0;if(tmode==25){const st=get("stat:"+UID,{});st[today()]=(st[today()]||0)+25;put("stat:"+UID,st)}try{navigator.vibrate&&navigator.vibrate(400)}catch(x){}$("#t1").textContent="Start"}tdraw()}
+$("#t1").onclick=()=>{if(tid){clearInterval(tid);tid=null;$("#t1").textContent="Start"}else{if(left<=0)left=tmode*60;end=Date.now()+left*1000;tid=setInterval(tick,1000);$("#t1").textContent="Pause"}};
+$("#t2").onclick=()=>{clearInterval(tid);tid=null;left=tmode*60;$("#t1").textContent="Start";tdraw()};
+$("#t3").onclick=()=>{tmode=25;$("#t2").click()};$("#t4").onclick=()=>{tmode=5;$("#t2").click()};
+$("#talk").onclick=()=>{voice=!voice;$("#talk").textContent=voice?"Stop":"Talk";if(voice){if(!SR){voice=false;$("#talk").textContent="Talk";add("bot","Voice input is not supported in this browser. Try Safari or Chrome.");return}listen()}else{try{rec&&rec.abort()}catch(x){}speechSynthesis.cancel()}};
+window.onUser=u=>{UID=u?u.uid:"x";prog=get(pk(),{});decks=get("deck:"+UID,[]);renderCur();loadChat();renderDecks();tdraw();
+  if(u)api("/whoami",{}).then(t=>{window.ME=t}).catch(e=>add("bot","Signed in with Google, but the tutor rejected the request: "+e.message))};
+
+const modOpts=g=>(g?'<option value="">Whole programme</option>':"")+S.map((a,i)=>`<optgroup label="Semester ${i+1}">`+a.map(m=>`<option value="${m[0]}">${m[0]} ${esc(m[1])}</option>`).join("")+"</optgroup>").join("");
+const nameOf=c=>{const m=ALL.find(x=>x[0]==c);return m?m[0]+" "+m[1]:""};
+$("#qm").innerHTML=modOpts(true);
+let Q=null;
+$("#qzf").onsubmit=async e=>{e.preventDefault();const b=$("#qgo");b.disabled=true;b.textContent="Writing questions\u2026";$("#qerr").textContent="";
+try{const c=$("#qm").value,j=await api("/quiz",{module:nameOf(c),topic:$("#qt").value,n:+$("#qn").value});Q={qs:j.questions,i:0,s:0,a:null,x:$("#qe").checked,m:c};drawQ()}catch(x){$("#qerr").textContent=x.message}
+b.disabled=false;b.textContent="Start"};
+function drawQ(){const el=$("#qbody");if(!Q){el.innerHTML="";return}
+if(Q.i>=Q.qs.length){const pc=Math.round(100*Q.s/Q.qs.length);if(!Q.saved){Q.saved=1;const h=get("scores:"+UID,[]);h.push({m:Q.m,s:Q.s,n:Q.qs.length,d:today()});put("scores:"+UID,h.slice(-50))}
+el.innerHTML=`<div class="detail"><h3 style="margin-top:0">${Q.s} / ${Q.qs.length} (${pc}%)</h3><p>${pc>=70?"Strong result. Mark this module Confident and try a harder topic.":"Good start. Ask the tutor to explain the ones you missed, then retake."}</p><button class="chip" data-q="again">New quiz</button> <button class="chip" data-q="tutor">Ask the tutor</button></div>`;return}
+const q=Q.qs[Q.i];el.innerHTML=`<div class="detail"><small>Question ${Q.i+1} of ${Q.qs.length}${Q.x?", exam mode":""}</small><p><b>${esc(q.q)}</b></p>`+q.options.map((o,i)=>`<button class="opt${!Q.x&&Q.a!==null?(i==q.answer?" ok":i==Q.a?" no":""):""}" data-o="${i}">${esc(o)}</button>`).join("")+(!Q.x&&Q.a!==null?`<p>${esc(q.why)}</p><button class="chip" data-q="next">${Q.i+1>=Q.qs.length?"See score":"Next"}</button>`:"")+"</div>"}
+$("#qbody").onclick=e=>{const b=e.target.closest("button");if(!b||!Q)return;const d=b.dataset;
+if(d.o!=null&&Q.a===null){Q.a=+d.o;if(Q.a==Q.qs[Q.i].answer)Q.s++;if(Q.x){Q.a=null;Q.i++}drawQ()}
+else if(d.q=="next"){Q.a=null;Q.i++;drawQ()}
+else if(d.q=="again"){Q=null;drawQ()}
+else if(d.q=="tutor"){const c=Q.m;Q=null;drawQ();if(c)setFocus(c);else if(innerWidth<1000)show("chat")}};
+let ti=null;
+async function loadTh(){const el=$("#thbody");el.textContent="Loading\u2026";try{ti=await api("/whoami",{});drawTh()}catch(x){el.textContent=x.message}}
+async function kbc(){try{const j=await api("/kb",{module:$("#thm").value});$("#thc").textContent=j.count+" note chunks saved"+(j.titles.length?": "+j.titles.join(", "):"")}catch(x){$("#thc").textContent=x.message}}
+function drawTh(){const el=$("#thbody");
+if(!ti.admin){el.innerHTML='<p>Only the course owner can add notes. To become the owner, add this user ID to the Worker variable <b>ADMIN_UIDS</b> in Cloudflare, then deploy:</p><p><code>'+esc(ti.uid)+'</code></p>';return}
+el.innerHTML=`<form class="f2" id="thf"><select id="thm" aria-label="Module">${modOpts(true)}</select><p class="lead" id="thc"></p><input id="tht" placeholder="Title, e.g. Week 3: Arrays and loops" required><textarea id="thx" rows="9" placeholder="Paste notes here" required></textarea><div class="row"><button class="btn" id="thg">Teach</button><button class="chip" type="button" id="thk">Clear this module\u2019s notes</button></div></form><p id="the" role="status"></p>`;
+if(focus)$("#thm").value=focus[0];
+$("#thm").onchange=kbc;kbc();
+$("#thf").onsubmit=async e=>{e.preventDefault();const b=$("#thg");b.disabled=true;$("#the").textContent="Saving\u2026";
+try{const j=await api("/teach",{module:$("#thm").value,title:$("#tht").value,text:$("#thx").value});$("#the").textContent="Saved "+j.added+" chunks.";$("#thx").value="";$("#tht").value="";kbc()}catch(x){$("#the").textContent=x.message}b.disabled=false};
+$("#thk").onclick=async()=>{if(!confirm("Delete all notes for this module?"))return;try{await api("/teach",{module:$("#thm").value,clear:true});$("#the").textContent="Cleared.";kbc()}catch(x){$("#the").textContent=x.message}}}
+loadChat();renderDecks();tdraw();
+if(innerWidth<1000)show("chat");
+if("serviceWorker"in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));
+</script>
+</body>
+</html>
+```
+
