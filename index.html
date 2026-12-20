@@ -181,7 +181,9 @@ const firebaseConfig={
   apiKey:"AIzaSyAZLR6AOWFHvWCJVkQLFk3hJt4ys1dULRs",
   authDomain:"artifactchatbot.firebaseapp.com",
   projectId:"artifactchatbot",
-  appId:"1:864261489653:web:470f3f34ad1e2ba4fdd6bc"
+  storageBucket:"artifactchatbot.firebasestorage.app",
+  messagingSenderId:"864261489653",
+  appId:"1:864261489653:web:d4f5adb5236e4157fdd6bc"
 };
 const GOOGLE_CLIENT_ID="864261489653-pqgg30avn70nn3gdj5flfc2bit1ho5i5.apps.googleusercontent.com";
 
@@ -349,7 +351,8 @@ $("#t1").onclick=()=>{if(tid){clearInterval(tid);tid=null;$("#t1").textContent="
 $("#t2").onclick=()=>{clearInterval(tid);tid=null;left=tmode*60;$("#t1").textContent="Start";tdraw()};
 $("#t3").onclick=()=>{tmode=25;$("#t2").click()};$("#t4").onclick=()=>{tmode=5;$("#t2").click()};
 $("#talk").onclick=()=>{voice=!voice;$("#talk").textContent=voice?"Stop":"Talk";if(voice){if(!SR){voice=false;$("#talk").textContent="Talk";add("bot","Voice input is not supported in this browser. Try Safari or Chrome.");return}listen()}else{try{rec&&rec.abort()}catch(x){}speechSynthesis.cancel()}};
-window.onUser=u=>{UID=u?u.uid:"x";prog=get(pk(),{});decks=get("deck:"+UID,[]);renderCur();loadChat();renderDecks();tdraw()};
+window.onUser=u=>{UID=u?u.uid:"x";prog=get(pk(),{});decks=get("deck:"+UID,[]);renderCur();loadChat();renderDecks();tdraw();
+  if(u)api("/whoami",{}).then(t=>{window.ME=t}).catch(e=>add("bot","Signed in with Google, but the tutor rejected the request: "+e.message))};
 
 const modOpts=g=>(g?'<option value="">Whole programme</option>':"")+S.map((a,i)=>`<optgroup label="Semester ${i+1}">`+a.map(m=>`<option value="${m[0]}">${m[0]} ${esc(m[1])}</option>`).join("")+"</optgroup>").join("");
 const nameOf=c=>{const m=ALL.find(x=>x[0]==c);return m?m[0]+" "+m[1]:""};
@@ -384,3 +387,4 @@ if("serviceWorker"in navigator)addEventListener("load",()=>navigator.serviceWork
 </script>
 </body>
 </html>
+
